@@ -1,0 +1,1562 @@
+<title>Internship Trust Check</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+/* Layout: fixed navy sidebar, sticky top bar, card workspace. Colour is reserved for status (teal ok, orange warn, red serious, blue user-provided). */
+:root{
+  --bg:#F2F4F9; --surface:#FFFFFF; --surface-2:#F6F8FC; --line:#E1E6F0; --line-2:#CBD3E3;
+  --ink:#0E1A33; --ink-2:#44526F; --ink-3:#63708C;
+  --primary:#0A2146; --primary-hover:#12366B; --on-primary:#FFFFFF; --link:#1A4BAA;
+  --ok:#0A7F71; --ok-bg:#E2F5F1; --ok-line:#B3E1D8;
+  --warn:#A85A05; --warn-bg:#FDF0DB; --warn-line:#F2D399;
+  --bad:#BF2A43; --bad-bg:#FCE8EC; --bad-line:#F2B7C2;
+  --info:#1A4BAA; --info-bg:#E8EFFC; --info-line:#BCCFF1;
+  --mute:#53607F; --mute-bg:#ECEFF6; --mute-line:#D4DAE7;
+  --ok-solid:#10A593; --warn-solid:#E38B12; --bad-solid:#DB3A55;
+  --side-bg:#08172F; --side-ink:#BFCBE3; --side-line:rgba(255,255,255,.09);
+  --shadow:0 1px 2px rgba(10,33,70,.05),0 12px 28px -16px rgba(10,33,70,.22);
+  --ring:0 0 0 3px rgba(26,75,170,.30);
+  --font-display:'Space Grotesk','Inter',system-ui,sans-serif;
+  --font-body:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0A1325; --surface:#101C35; --surface-2:#142342; --line:#22355C; --line-2:#31487A;
+  --ink:#E8EDF8; --ink-2:#B0BCD5; --ink-3:#8B97B3;
+  --primary:#3F6FDB; --primary-hover:#5483E8; --on-primary:#FFFFFF; --link:#8FB1F8;
+  --ok:#35CDB8; --ok-bg:rgba(53,205,184,.13); --ok-line:rgba(53,205,184,.34);
+  --warn:#F4AA4F; --warn-bg:rgba(244,170,79,.13); --warn-line:rgba(244,170,79,.34);
+  --bad:#F77890; --bad-bg:rgba(247,120,144,.13); --bad-line:rgba(247,120,144,.34);
+  --info:#8FB1F8; --info-bg:rgba(143,177,248,.13); --info-line:rgba(143,177,248,.32);
+  --mute:#A5B0CC; --mute-bg:rgba(165,176,204,.10); --mute-line:rgba(165,176,204,.26);
+  --side-bg:#060F20; --side-line:rgba(255,255,255,.07);
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 14px 30px -18px rgba(0,0,0,.6);
+  --ring:0 0 0 3px rgba(143,177,248,.40);
+  color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0A1325; --surface:#101C35; --surface-2:#142342; --line:#22355C; --line-2:#31487A;
+  --ink:#E8EDF8; --ink-2:#B0BCD5; --ink-3:#8B97B3;
+  --primary:#3F6FDB; --primary-hover:#5483E8; --on-primary:#FFFFFF; --link:#8FB1F8;
+  --ok:#35CDB8; --ok-bg:rgba(53,205,184,.13); --ok-line:rgba(53,205,184,.34);
+  --warn:#F4AA4F; --warn-bg:rgba(244,170,79,.13); --warn-line:rgba(244,170,79,.34);
+  --bad:#F77890; --bad-bg:rgba(247,120,144,.13); --bad-line:rgba(247,120,144,.34);
+  --info:#8FB1F8; --info-bg:rgba(143,177,248,.13); --info-line:rgba(143,177,248,.32);
+  --mute:#A5B0CC; --mute-bg:rgba(165,176,204,.10); --mute-line:rgba(165,176,204,.26);
+  --side-bg:#060F20; --side-line:rgba(255,255,255,.07);
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 14px 30px -18px rgba(0,0,0,.6);
+  --ring:0 0 0 3px rgba(143,177,248,.40);
+  color-scheme:dark}
+
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:14px;line-height:1.55;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:70;background:var(--surface)}
+h1,h2,h3,h4{font-family:var(--font-display);margin:0;color:var(--ink);letter-spacing:-.012em;text-wrap:balance;line-height:1.2}
+h1{font-size:clamp(1.5rem,1.1rem + 1.4vw,2rem);font-weight:700}
+h2{font-size:1.125rem;font-weight:600}
+h3{font-size:1rem;font-weight:600}
+p{margin:0}
+a{color:var(--link)}
+button{font:inherit;color:inherit;cursor:pointer}
+button:disabled{cursor:not-allowed;opacity:.55}
+:focus-visible{outline:none;box-shadow:var(--ring)}
+.ic{width:18px;height:18px;flex:none;stroke-width:2}
+.no-icons i.ic{display:none}
+.ic-sm{width:15px;height:15px}
+.ic-lg{width:22px;height:22px}
+.muted{color:var(--ink-3)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.num{font-variant-numeric:tabular-nums}
+
+/* shell */
+.app{display:grid;grid-template-columns:268px minmax(0,1fr);min-height:100vh}
+.side{position:sticky;top:0;align-self:start;height:100vh;display:flex;flex-direction:column;gap:6px;background:var(--side-bg);color:var(--side-ink);padding:22px 14px 16px;z-index:50;overflow-y:auto}
+.brand{display:flex;align-items:center;gap:12px;padding:2px 8px 18px;border-bottom:1px solid var(--side-line);margin-bottom:10px}
+.brand-mark{width:38px;height:38px;border-radius:11px;background:linear-gradient(145deg,#1B4FA8,#0E8F86);display:grid;place-items:center;color:#fff;flex:none}
+.brand-name{font-family:var(--font-display);font-weight:700;font-size:1.02rem;color:#fff;line-height:1.15}
+.brand-sub{font-size:.68rem;letter-spacing:.09em;text-transform:uppercase;color:#7F90B3;margin-top:2px}
+.nav-label{font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:#6B7DA3;padding:12px 12px 4px}
+.nav-item{display:flex;align-items:center;gap:12px;width:100%;padding:10px 12px;border:0;background:none;color:var(--side-ink);border-radius:10px;text-align:left;font-weight:500;transition:background .15s,color .15s}
+.nav-item:hover{background:rgba(255,255,255,.06);color:#fff}
+.nav-item.active{background:rgba(255,255,255,.1);color:#fff}
+.nav-item.active .ic{color:#4FD8C4}
+.nav-badge{margin-left:auto;font-size:.72rem;font-weight:600;background:rgba(255,255,255,.12);color:#fff;border-radius:99px;padding:1px 8px}
+.side-foot{margin-top:auto;padding:14px 10px 0;border-top:1px solid var(--side-line);font-size:.78rem;color:#8798BA;line-height:1.5}
+.side-foot strong{color:#D4DDF0;font-weight:600}
+.scrim{display:none}
+.main-wrap{min-width:0}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:40;display:flex;align-items:center;gap:12px;min-height:60px;background:var(--surface);border-bottom:1px solid var(--line);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.top-title{font-family:var(--font-display);font-weight:600;font-size:1rem}
+.top .grow{flex:1}
+.menu-btn{display:none;width:40px;height:40px;border-radius:10px;border:1px solid var(--line);background:var(--surface);align-items:center;justify-content:center}
+.main{padding-top:24px;padding-bottom:56px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));max-width:1260px;margin:0 auto}
+@media (min-width:900px){.top{padding-left:max(32px,env(safe-area-inset-left,0px));padding-right:max(32px,env(safe-area-inset-right,0px))}.main{padding-left:max(32px,env(safe-area-inset-left,0px));padding-right:max(32px,env(safe-area-inset-right,0px))}}
+@media (max-width:1023px){
+  .app{grid-template-columns:minmax(0,1fr)}
+  .side{position:fixed;inset:0 auto 0 0;height:auto;width:min(300px,86vw);transform:translateX(-104%);transition:transform .25s ease;padding-top:calc(22px + env(safe-area-inset-top,0px));padding-bottom:calc(16px + env(safe-area-inset-bottom,0px));padding-left:max(14px,env(safe-area-inset-left,0px));box-shadow:0 0 40px rgba(0,0,0,.4)}
+  .menu-open .side{transform:none}
+  .scrim{display:block;position:fixed;inset:0;z-index:45;background:rgba(4,10,24,.55);opacity:0;pointer-events:none;transition:opacity .25s}
+  .menu-open .scrim{opacity:1;pointer-events:auto}
+  .menu-btn{display:inline-flex}
+}
+
+/* page header */
+.page-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:22px}
+.page-head p{color:var(--ink-2);margin-top:6px;max-width:68ch}
+.page-head h1:focus{outline:none}
+.eyebrow{font-size:.72rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);margin-bottom:6px}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:0 16px;border-radius:10px;border:1px solid transparent;font-weight:600;font-size:.9rem;text-decoration:none;white-space:nowrap;transition:background .15s,border-color .15s,transform .1s,box-shadow .15s}
+.btn:active{transform:translateY(1px)}
+.btn-primary{background:var(--primary);color:var(--on-primary);box-shadow:0 6px 16px -8px rgba(10,33,70,.6)}
+.btn-primary:hover{background:var(--primary-hover)}
+.btn-secondary{background:var(--surface);border-color:var(--line-2);color:var(--ink)}
+.btn-secondary:hover{background:var(--surface-2)}
+.btn-ghost{background:transparent;color:var(--ink-2)}
+.btn-ghost:hover{background:var(--mute-bg);color:var(--ink)}
+.btn-danger{background:var(--bad-bg);border-color:var(--bad-line);color:var(--bad)}
+.btn-danger:hover{background:var(--bad);color:#fff}
+.btn-light{background:#fff;color:#0A2146}
+.btn-light:hover{background:#E8EFFC}
+.btn-sm{min-height:34px;padding:0 12px;font-size:.84rem;border-radius:9px}
+.btn-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+
+/* cards */
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow)}
+.card-pad{padding:22px}
+.card-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 22px;border-bottom:1px solid var(--line)}
+.card-head h2{display:flex;align-items:center;gap:10px}
+.card-head h2 .ic{color:var(--ink-3)}
+.grid{display:grid;gap:16px}
+.stats{grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr))}
+.cols{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:20px;align-items:start}
+.cols-eq{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:20px;align-items:start}
+.stack{display:grid;gap:20px;min-width:0}
+@media (max-width:1100px){.cols{grid-template-columns:minmax(0,1fr)}}
+
+/* chips */
+.chip{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:99px;font-size:.76rem;font-weight:600;border:1px solid transparent;white-space:nowrap;line-height:1.4}
+.chip .ic{width:14px;height:14px}
+.chip-ok{background:var(--ok-bg);color:var(--ok);border-color:var(--ok-line)}
+.chip-warn{background:var(--warn-bg);color:var(--warn);border-color:var(--warn-line)}
+.chip-bad{background:var(--bad-bg);color:var(--bad);border-color:var(--bad-line)}
+.chip-info{background:var(--info-bg);color:var(--info);border-color:var(--info-line)}
+.chip-mute{background:var(--mute-bg);color:var(--mute);border-color:var(--mute-line)}
+.chip-demo{background:transparent;color:var(--ink-3);border:1px dashed var(--line-2)}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+
+/* hero banner */
+.hero{position:relative;overflow:hidden;border-radius:20px;padding:28px;color:#fff;background:linear-gradient(125deg,#0A2146 0%,#12366B 55%,#0F6270 100%);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:center;margin-bottom:20px}
+.hero h2{color:#fff;font-size:clamp(1.3rem,1rem + 1vw,1.7rem);font-weight:700}
+.hero p{color:#C7D5F0;margin-top:8px;max-width:58ch}
+.hero .btn-row{margin-top:18px}
+.hero .btn-ghost{color:#DCE6FA;border-color:rgba(255,255,255,.25)}
+.hero .btn-ghost:hover{background:rgba(255,255,255,.1);color:#fff}
+.hero-art{width:150px;height:150px;opacity:.95}
+@media (max-width:700px){.hero{grid-template-columns:minmax(0,1fr);padding:22px}.hero-art{display:none}}
+
+/* stat tiles */
+.stat{padding:18px 20px;display:flex;flex-direction:column;gap:10px}
+.stat-top{display:flex;align-items:center;justify-content:space-between;color:var(--ink-2);font-weight:500}
+.stat-ico{width:34px;height:34px;border-radius:10px;display:grid;place-items:center}
+.stat-ico.ok{background:var(--ok-bg);color:var(--ok)}
+.stat-ico.warn{background:var(--warn-bg);color:var(--warn)}
+.stat-ico.bad{background:var(--bad-bg);color:var(--bad)}
+.stat-ico.info{background:var(--info-bg);color:var(--info)}
+.stat-num{font-family:var(--font-display);font-size:2.1rem;font-weight:700;line-height:1;font-variant-numeric:tabular-nums}
+.stat-sub{font-size:.8rem;color:var(--ink-3)}
+
+/* lists */
+.rec-list{list-style:none;margin:0;padding:0}
+.rec-item{display:flex;align-items:center;gap:14px;padding:14px 22px;border-top:1px solid var(--line);width:100%;background:none;border-left:0;border-right:0;border-bottom:0;text-align:left;transition:background .15s}
+.rec-item:first-child{border-top:0}
+.rec-item:hover{background:var(--surface-2)}
+.avatar{width:42px;height:42px;border-radius:12px;background:var(--info-bg);color:var(--info);display:grid;place-items:center;font-family:var(--font-display);font-weight:700;flex:none}
+.rec-main{min-width:0;flex:1}
+.rec-name{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rec-meta{color:var(--ink-3);font-size:.82rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rec-right{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+@media (max-width:640px){.rec-item{flex-wrap:wrap;padding:14px 16px}.rec-right{justify-content:flex-start;width:100%;padding-left:56px}}
+
+/* mix bar */
+.mixbar{display:flex;height:12px;border-radius:99px;overflow:hidden;background:var(--mute-bg);gap:2px}
+.mixbar span{display:block;height:100%;transition:flex-grow .5s}
+.mix-ok{background:var(--ok-solid)}.mix-warn{background:var(--warn-solid)}.mix-bad{background:var(--bad-solid)}
+.legend{display:grid;gap:8px;margin-top:16px}
+.legend div{display:flex;align-items:center;gap:10px;color:var(--ink-2)}
+.legend i{width:10px;height:10px;border-radius:3px;display:inline-block}
+.legend b{margin-left:auto;font-variant-numeric:tabular-nums;color:var(--ink)}
+
+/* banners */
+.banner{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border-radius:12px;border:1px solid;margin-bottom:18px}
+.banner .ic{margin-top:2px}
+.banner-info{background:var(--info-bg);border-color:var(--info-line);color:var(--ink)}
+.banner-info .ic{color:var(--info)}
+.banner-warn{background:var(--warn-bg);border-color:var(--warn-line);color:var(--ink)}
+.banner-warn .ic{color:var(--warn)}
+.banner-bad{background:var(--bad-bg);border-color:var(--bad-line);color:var(--ink)}
+.banner-bad .ic{color:var(--bad)}
+.banner-ok{background:var(--ok-bg);border-color:var(--ok-line);color:var(--ink)}
+.banner-ok .ic{color:var(--ok)}
+.banner .btn{margin-left:auto}
+.banner-body{min-width:0;flex:1}
+.banner-body b{font-weight:600}
+.banner-actions{display:flex;gap:8px;flex-wrap:wrap}
+
+/* stepper */
+.stepper{margin-bottom:22px;overflow-x:auto}
+.stepper ol{list-style:none;margin:0;padding:2px;display:flex;gap:8px;min-width:max-content}
+.st button{display:flex;align-items:center;gap:10px;padding:8px 14px 8px 8px;border-radius:99px;border:1px solid var(--line);background:var(--surface);color:var(--ink-3);font-weight:500;white-space:nowrap}
+.st-n{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--mute-bg);font-size:.8rem;font-weight:700;font-variant-numeric:tabular-nums}
+.st-n .ic{width:15px;height:15px}
+.st.cur button{border-color:var(--primary);color:var(--ink);box-shadow:0 0 0 1px var(--primary)}
+.st.cur .st-n{background:var(--primary);color:var(--on-primary)}
+.st.done button{color:var(--ink-2)}
+.st.done .st-n{background:var(--ok-bg);color:var(--ok)}
+.st button:hover{background:var(--surface-2)}
+
+/* forms */
+.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 20px}
+@media (max-width:700px){.formgrid{grid-template-columns:minmax(0,1fr)}}
+.span-2{grid-column:1/-1}
+.fld{display:flex;flex-direction:column;gap:6px;min-width:0}
+.fld label{font-weight:600;font-size:.86rem}
+.req{color:var(--bad)}
+.opt{color:var(--ink-3);font-weight:500;font-size:.76rem;margin-left:4px}
+.fld input,.fld select,.fld textarea,.vform input,.vform textarea{width:100%;min-height:42px;padding:9px 12px;border:1px solid var(--line-2);border-radius:10px;background:var(--surface);color:var(--ink);font:inherit;transition:border-color .15s,box-shadow .15s}
+.fld textarea,.vform textarea{resize:vertical;min-height:96px}
+.fld input:focus,.fld select:focus,.fld textarea:focus,.vform input:focus,.vform textarea:focus{outline:none;border-color:var(--info);box-shadow:var(--ring)}
+.fld.invalid input,.fld.invalid select,.fld.invalid textarea,.vform .invalid input{border-color:var(--bad)}
+.hint{font-size:.78rem;color:var(--ink-3)}
+.hint:empty{display:none}
+.err{font-size:.8rem;color:var(--bad);font-weight:500}
+.err:empty{display:none}
+.form-foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-top:26px;padding-top:20px;border-top:1px solid var(--line)}
+.dots{display:flex;align-items:center;gap:8px;color:var(--ink-3);font-size:.82rem;font-weight:500}
+.dots i{width:28px;height:5px;border-radius:9px;background:var(--line-2);display:inline-block}
+.dots i.on{background:var(--primary)}
+
+/* info rows */
+.irow{display:grid;grid-template-columns:170px minmax(0,1fr) auto;gap:6px 16px;padding:14px 22px;border-top:1px solid var(--line);align-items:start}
+.irow:first-of-type{border-top:0}
+.irow-l{color:var(--ink-2);font-weight:500}
+.irow-main{word-break:break-word;font-weight:500}
+.irow-note{font-size:.82rem;color:var(--ink-3);margin-top:4px;font-weight:400}
+.irow-t{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end}
+@media (max-width:760px){.irow{grid-template-columns:minmax(0,1fr);padding:14px 16px}.irow-t{justify-content:flex-start}}
+.legend-card .chip{margin-bottom:6px}
+.legend-card p{color:var(--ink-2);font-size:.86rem;margin-bottom:14px}
+
+/* checklist */
+.q{padding:18px 20px;display:grid;gap:14px;transition:border-color .2s}
+.q-top{display:flex;gap:14px;align-items:flex-start}
+.q-n{width:30px;height:30px;border-radius:9px;background:var(--mute-bg);color:var(--ink-2);display:grid;place-items:center;font-weight:700;font-size:.85rem;flex:none;font-variant-numeric:tabular-nums}
+.q h3{font-size:1rem;font-weight:600}
+.q .hint{margin-top:4px;font-size:.84rem}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:4px;background:var(--surface-2);border:1px solid var(--line);border-radius:12px;max-width:420px}
+.seg button{min-height:38px;border:1px solid transparent;border-radius:9px;background:transparent;font-weight:600;color:var(--ink-2);transition:background .15s,color .15s,border-color .15s}
+.seg button:hover{background:var(--surface);color:var(--ink)}
+.seg button[aria-checked="true"].s-ok{background:var(--ok-bg);color:var(--ok);border-color:var(--ok-line)}
+.seg button[aria-checked="true"].s-flag{background:var(--bad-bg);color:var(--bad);border-color:var(--bad-line)}
+.seg button[aria-checked="true"].s-unsure{background:var(--warn-bg);color:var(--warn);border-color:var(--warn-line)}
+.q-fb{display:flex;gap:10px;align-items:flex-start;font-size:.86rem;padding:10px 12px;border-radius:10px}
+.q-fb .ic{margin-top:2px}
+.q-fb.ok{background:var(--ok-bg);color:var(--ink)}.q-fb.ok .ic{color:var(--ok)}
+.q-fb.flag{background:var(--bad-bg);color:var(--ink)}.q-fb.flag .ic{color:var(--bad)}
+.q-fb.unsure{background:var(--warn-bg);color:var(--ink)}.q-fb.unsure .ic{color:var(--warn)}
+.q.is-flag{border-color:var(--bad-line)}
+.q.is-unsure{border-color:var(--warn-line)}
+.q.is-ok .q-n{background:var(--ok-bg);color:var(--ok)}
+.q.is-flag .q-n{background:var(--bad-bg);color:var(--bad)}
+.q.is-unsure .q-n{background:var(--warn-bg);color:var(--warn)}
+.sticky-col{position:sticky;top:calc(env(safe-area-inset-top,0px) + 80px)}
+@media (max-width:1100px){.sticky-col{position:static}}
+.meter{height:8px;border-radius:99px;background:var(--mute-bg);overflow:hidden}
+.meter span{display:block;height:100%;background:var(--primary);border-radius:99px;transition:width .35s}
+.kv{display:grid;gap:10px;margin-top:16px}
+.kv div{display:flex;justify-content:space-between;align-items:center;gap:10px;color:var(--ink-2)}
+.kv b{font-variant-numeric:tabular-nums;color:var(--ink);font-weight:700}
+
+/* sources */
+.sec-letter{width:28px;height:28px;border-radius:8px;background:var(--primary);color:var(--on-primary);display:grid;place-items:center;font-family:var(--font-display);font-weight:700;font-size:.85rem}
+.vrow{padding:16px 22px;border-top:1px solid var(--line);display:grid;gap:10px}
+.vrow:first-of-type{border-top:0}
+.vrow-top{display:flex;gap:14px;align-items:flex-start}
+.vrow-ico{width:36px;height:36px;border-radius:10px;background:var(--mute-bg);color:var(--ink-2);display:grid;place-items:center;flex:none}
+.vrow-main{flex:1;min-width:0}
+.vrow-title{font-weight:600}
+.vrow-where{font-size:.84rem;color:var(--ink-3);margin-top:2px}
+.vrow-actions{display:flex;gap:8px;flex-wrap:wrap}
+.vrec{margin-left:50px;padding:10px 12px;border-radius:10px;background:var(--ok-bg);border:1px solid var(--ok-line);font-size:.86rem;display:grid;gap:2px;word-break:break-word}
+.vform{margin-left:50px;padding:16px;border-radius:12px;background:var(--surface-2);border:1px solid var(--line);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 14px}
+.vform .fld{gap:5px}
+@media (max-width:760px){.vrec,.vform{margin-left:0}.vform{grid-template-columns:minmax(0,1fr)}}
+.sumstrip{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:12px;margin-bottom:20px}
+.sumstrip>div{padding:14px 16px;border-radius:14px;border:1px solid var(--line);background:var(--surface)}
+.sumstrip b{display:block;font-family:var(--font-display);font-size:1.7rem;line-height:1.1;font-variant-numeric:tabular-nums}
+.sumstrip span{color:var(--ink-2);font-size:.84rem}
+.dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:0}
+.dl>div{padding:12px 22px;border-top:1px solid var(--line);min-width:0}
+.dl dt{font-size:.76rem;color:var(--ink-3);font-weight:600;letter-spacing:.04em;text-transform:uppercase;margin-bottom:2px}
+.dl dd{margin:0;word-break:break-word}
+.tablewrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%}
+th,td{text-align:left;padding:12px 16px;border-top:1px solid var(--line);vertical-align:top}
+th{font-size:.76rem;text-transform:uppercase;letter-spacing:.05em;color:var(--ink-3);font-weight:600;white-space:nowrap;background:var(--surface-2)}
+.miss-item{display:flex;gap:12px;align-items:flex-start;padding:14px 22px;border-top:1px solid var(--line)}
+.miss-item:first-of-type{border-top:0}
+.miss-item .chip{flex:none;margin-top:2px}
+.empty{display:grid;justify-items:center;text-align:center;gap:10px;padding:44px 24px;color:var(--ink-2)}
+.empty .ic{width:34px;height:34px;color:var(--ink-3)}
+.empty h3{color:var(--ink)}
+.empty p{max-width:46ch}
+
+/* assessment */
+.verdict{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:28px;align-items:center;padding:26px}
+@media (max-width:820px){.verdict{grid-template-columns:minmax(0,1fr);padding:20px}}
+.dial{width:100%;max-width:320px;margin:0 auto}
+.dial svg{display:block;width:100%;height:auto;overflow:visible}
+.needle{transform-origin:120px 120px;transition:transform 1.1s cubic-bezier(.2,.8,.2,1)}
+.dial-cap{display:flex;justify-content:space-between;font-size:.72rem;color:var(--ink-3);font-weight:600;letter-spacing:.04em;text-transform:uppercase;margin-top:2px}
+.verdict-label{font-family:var(--font-display);font-size:clamp(1.5rem,1.1rem + 1.6vw,2.1rem);font-weight:700;letter-spacing:-.01em;margin:8px 0 10px}
+.verdict-label.ok{color:var(--ok)}.verdict-label.warn{color:var(--warn)}.verdict-label.bad{color:var(--bad)}
+.verdict p{color:var(--ink-2)}
+.why-lead{font-weight:500;color:var(--ink);margin-bottom:14px}
+.why-group{margin-top:16px}
+.why-group h4{font-size:.78rem;text-transform:uppercase;letter-spacing:.07em;color:var(--ink-3);margin-bottom:8px;font-family:var(--font-body);font-weight:700}
+.why-item{display:flex;gap:10px;padding:10px 0;border-top:1px solid var(--line)}
+.why-item:first-of-type{border-top:0}
+.why-item .ic{margin-top:2px;flex:none}
+.why-item b{font-weight:600}
+.why-item span{color:var(--ink-2);display:block;font-size:.88rem}
+.why-item.bad .ic{color:var(--bad)}.why-item.warn .ic{color:var(--warn)}.why-item.ok .ic{color:var(--ok)}.why-item.mute .ic{color:var(--ink-3)}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:12px;counter-reset:s}
+.steps li{display:flex;gap:12px;counter-increment:s;color:var(--ink-2)}
+.steps li::before{content:counter(s);width:24px;height:24px;border-radius:50%;background:var(--primary);color:var(--on-primary);display:grid;place-items:center;font-size:.76rem;font-weight:700;flex:none;margin-top:1px;font-variant-numeric:tabular-nums}
+.loadcard{display:grid;justify-items:center;gap:16px;padding:60px 24px;text-align:center}
+.spinner{width:44px;height:44px;border-radius:50%;border:4px solid var(--line);border-top-color:var(--primary);animation:spin .9s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.loadsteps{list-style:none;margin:0;padding:0;display:grid;gap:6px;color:var(--ink-3);font-size:.88rem}
+.pre{white-space:pre-wrap;word-break:break-word;background:var(--surface-2);border:1px solid var(--line);border-radius:12px;padding:14px;font-size:.84rem;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;user-select:all}
+
+/* saved + compare */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.fchip{min-height:36px;padding:0 14px;border-radius:99px;border:1px solid var(--line-2);background:var(--surface);font-weight:600;color:var(--ink-2)}
+.fchip[aria-pressed="true"]{background:var(--primary);color:var(--on-primary);border-color:var(--primary)}
+.savedgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:18px}
+.scard{padding:20px;display:grid;gap:14px;align-content:start}
+.scard-top{display:flex;gap:12px;align-items:flex-start}
+.scard h3{overflow-wrap:anywhere}
+.scard .sub{color:var(--ink-3);font-size:.84rem}
+.scard-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.scard-stats div{background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.scard-stats b{display:block;font-family:var(--font-display);font-size:1.25rem;font-variant-numeric:tabular-nums}
+.scard-stats span{font-size:.72rem;color:var(--ink-3)}
+.scard-foot{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;padding-top:12px;border-top:1px solid var(--line)}
+.cmp-toggle{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:.84rem;color:var(--ink-2);cursor:pointer}
+.cmp-toggle input{width:18px;height:18px;accent-color:var(--primary)}
+.cmp-table th:first-child,.cmp-table td:first-child{position:sticky;left:0;background:var(--surface);z-index:1;min-width:150px;box-shadow:1px 0 0 var(--line)}
+.cmp-table th:first-child{background:var(--surface-2)}
+.cmp-table td,.cmp-table th{min-width:200px}
+.cmp-table td:first-child{font-weight:600;color:var(--ink-2)}
+.cmp-table .best{background:var(--ok-bg)}
+.picker{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px}
+.pick{display:inline-flex;align-items:center;gap:10px;min-height:40px;padding:0 14px;border-radius:12px;border:1px solid var(--line-2);background:var(--surface);font-weight:600;color:var(--ink-2)}
+.pick[aria-pressed="true"]{border-color:var(--primary);background:var(--info-bg);color:var(--ink);box-shadow:0 0 0 1px var(--primary)}
+ul.tight{margin:0;padding-left:18px;display:grid;gap:4px}
+
+/* feedback */
+.rating-card{display:grid;grid-template-columns:auto minmax(0,1fr);gap:28px;align-items:center;padding:26px}
+@media (max-width:640px){.rating-card{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center}}
+.ring{position:relative;width:170px;height:170px}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring-c{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.ring-c b{font-family:var(--font-display);font-size:2.6rem;line-height:1;font-variant-numeric:tabular-nums}
+.ring-c span{color:var(--ink-3);font-size:.82rem}
+.stars{display:flex;gap:4px;margin:8px 0}
+@media (max-width:640px){.stars{justify-content:center}}
+.scale{position:relative;height:10px;border-radius:99px;background:var(--mute-bg);margin:26px 0 8px}
+.scale span{position:absolute;left:0;top:0;bottom:0;border-radius:99px;background:linear-gradient(90deg,var(--bad-solid),var(--warn-solid) 45%,var(--ok-solid))}
+.scale i{position:absolute;top:-6px;width:4px;height:22px;border-radius:3px;background:var(--ink);transform:translateX(-50%)}
+.scale-labels{display:flex;justify-content:space-between;color:var(--ink-3);font-size:.76rem;font-variant-numeric:tabular-nums}
+.theme{display:flex;gap:12px;align-items:flex-start;padding:14px 22px;border-top:1px solid var(--line)}
+.theme:first-of-type{border-top:0}
+.theme .ic{margin-top:2px;flex:none}
+.theme.good .ic{color:var(--ok)}
+.theme-main{flex:1;min-width:0}
+.theme-main span{display:block;color:var(--ink-3);font-size:.84rem}
+
+/* about */
+.prose{max-width:76ch;color:var(--ink-2)}
+.prose p+p{margin-top:10px}
+.prose h3{margin:22px 0 8px;color:var(--ink)}
+.prose h3:first-child{margin-top:0}
+
+/* skeleton + toast */
+.sk{background:linear-gradient(90deg,var(--surface-2) 25%,var(--line) 50%,var(--surface-2) 75%);background-size:200% 100%;animation:sh 1.3s infinite;border-radius:12px}
+@keyframes sh{to{background-position:-200% 0}}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);background:var(--ink);color:var(--bg);padding:11px 18px;border-radius:12px;font-weight:600;font-size:.88rem;box-shadow:0 12px 30px -8px rgba(0,0,0,.4);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:80;max-width:min(92vw,520px);text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.page-in{animation:in .35s ease both}
+@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
+<div id="root"></div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<noscript><p style="padding:24px">Internship Trust Check needs JavaScript to run.</p></noscript>
+<script src="https://cdn.jsdelivr.net/npm/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+<script>
+/* ===== Internship Trust Check: assessment logic (pure, no DOM) ===== */
+(function (root) {
+  'use strict';
+
+  var LEVELS = {
+    low: { key: 'low', label: 'LOW CONCERN', short: 'Low concern',
+      desc: 'No major warning signs identified from the available information. This does not guarantee legitimacy.' },
+    review: { key: 'review', label: 'NEEDS FURTHER REVIEW', short: 'Needs further review',
+      desc: 'Some information is missing, inconsistent, or requires further investigation.' },
+    high: { key: 'high', label: 'HIGH CONCERN', short: 'High concern',
+      desc: 'Multiple serious warning signs have been identified. Avoid making payments or sharing sensitive information until this opportunity is independently verified.' }
+  };
+
+  /* risk: the answer that counts as a warning sign. weight: contribution to the concern score. */
+  var CHECKS = [
+    { id: 'q1', text: 'Is the internship asking for advance payment?', risk: 'yes', weight: 3, serious: true,
+      hint: 'Any money requested before you start: deposits, "refundable" security amounts, kit or laptop charges.',
+      why: 'Genuine employers do not normally ask interns to pay before starting. Advance payment is the most commonly reported pattern in internship scams.' },
+    { id: 'q2', text: 'Are registration or training fees required?', risk: 'yes', weight: 3, serious: true,
+      hint: 'Registration, training, certification, ID card or onboarding fees.',
+      why: 'Paid "training" or "registration" is a frequent way scams are disguised as programmes. Some genuine paid programmes exist, so check who is charging and why.' },
+    { id: 'q3', text: 'Are internship responsibilities clearly explained?', risk: 'no', weight: 2, serious: false,
+      hint: 'Can you tell what tasks you would do, who you would report to and what you would learn?',
+      why: 'Vague roles make it hard to judge whether the work is real. Legitimate postings usually describe tasks, tools and a team or mentor.' },
+    { id: 'q4', text: 'Is the recruiter using a professional contact method?', risk: 'no', weight: 2, serious: false,
+      hint: 'A company email address or a recognised hiring platform, rather than only personal chat apps.',
+      why: 'Recruiters who only use personal messaging accounts are harder to verify and easier to impersonate.' },
+    { id: 'q5', text: 'Does the company information appear consistent?', risk: 'no', weight: 2, serious: false,
+      hint: 'Do the name, website, address, logo and social profiles agree with each other?',
+      why: 'Mismatched names, domains or addresses can point to impersonation of a real company.' },
+    { id: 'q6', text: 'Is the stipend unusually high compared with the described work?', risk: 'yes', weight: 2, serious: false,
+      hint: 'Compare with what similar entry-level roles pay and with the work described.',
+      why: 'Offers far above normal for little work are sometimes used to lower your guard.' },
+    { id: 'q7', text: 'Is the student being pressured to apply immediately?', risk: 'yes', weight: 2, serious: false,
+      hint: 'Messages such as "only 2 seats left" or "confirm within 24 hours".',
+      why: 'Urgency discourages you from checking details. Real employers usually allow time to review an offer.' },
+    { id: 'q8', text: 'Is there an official company application channel?', risk: 'no', weight: 2, serious: false,
+      hint: 'A careers page, application form or email on the company\'s own domain.',
+      why: 'Without an official channel you cannot confirm the role is actually open.' },
+    { id: 'q9', text: 'Are the internship duration and conditions clearly specified?', risk: 'no', weight: 1, serious: false,
+      hint: 'Start and end dates, hours, location, whether it is paid and any conditions.',
+      why: 'Unclear terms make it easy for conditions to change later.' },
+    { id: 'q10', text: 'Is there a written offer or internship agreement?', risk: 'no', weight: 1, serious: false,
+      hint: 'A written offer naming role, duration and terms. If you have not reached the offer stage yet, choose Not sure.',
+      why: 'Written terms protect you. Having none before the offer stage is normal, so this carries a small weight.' }
+  ];
+
+  var VERIFY_ITEMS = [
+    { key: 'website', label: 'Official company website', icon: 'globe',
+      where: 'Cross-check the domain against the company\'s official social profiles or an independent business listing.' },
+    { key: 'contact', label: 'Official company contact details', icon: 'phone',
+      where: 'The phone number or address on the official site should match what the recruiter gave you.' },
+    { key: 'careers', label: 'Official careers page lists this role', icon: 'briefcase',
+      where: 'Reach the careers page from the company\'s homepage, not from a link in a message.' },
+    { key: 'registration', label: 'Company registration information', icon: 'landmark',
+      where: 'Search your country\'s official company registry (for example MCA21 in India or Companies House in the UK).' },
+    { key: 'recruiter', label: 'Recruiter identity', icon: 'user-round-check',
+      where: 'Look for the recruiter on the company\'s official team or careers pages, or ask HR to confirm through an official channel.' }
+  ];
+
+  var CURRENCIES = { INR: '₹', USD: '$', EUR: '€', GBP: '£' };
+  var FREE_DOMAINS = ['gmail.com', 'googlemail.com', 'yahoo.com', 'yahoo.in', 'yahoo.co.in', 'ymail.com', 'outlook.com',
+    'hotmail.com', 'live.com', 'msn.com', 'rediffmail.com', 'proton.me', 'protonmail.com', 'icloud.com', 'aol.com', 'mail.com', 'gmx.com'];
+
+  /* ---------- helpers ---------- */
+  function str(v) { return v == null ? '' : String(v); }
+  function len(v) { return str(v).trim().length; }
+
+  function normUrl(s) {
+    s = str(s).trim();
+    if (!s) return '';
+    if (/^(javascript|data|mailto|tel|sms|file|ftp|vbscript|blob):/i.test(s)) return '';
+    if (!/^[a-z][a-z0-9+.\-]*:\/\//i.test(s)) s = 'https://' + s;
+    try {
+      var u = new URL(s);
+      if (u.protocol !== 'http:' && u.protocol !== 'https:') return '';
+      if (u.username || u.password) return '';
+      if (!/^[^\s.]+(\.[^\s.]+)+$/.test(u.hostname)) return '';
+      return u.href;
+    } catch (e) { return ''; }
+  }
+  function hostOf(url) {
+    try { return new URL(url).hostname.toLowerCase().replace(/^www\./, ''); } catch (e) { return ''; }
+  }
+  function isEmail(s) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(str(s).trim()); }
+  function emailDomain(s) { return str(s).trim().split('@')[1].toLowerCase(); }
+  function num(s) {
+    var t = str(s).replace(/[,\s]/g, '');
+    if (!t) return null;
+    var n = parseFloat(t);
+    return isNaN(n) ? null : n;
+  }
+  function validAmount(s) {
+    var t = str(s).replace(/[,\s]/g, '');
+    return t === '' || /^\d+(\.\d{1,2})?$/.test(t);
+  }
+  function money(amount, cur) {
+    var n = num(amount);
+    if (n === null) return '';
+    var sym = CURRENCIES[cur] || '';
+    return sym + n.toLocaleString(cur === 'INR' ? 'en-IN' : 'en-US', { maximumFractionDigits: 2 });
+  }
+  function ansLabel(a) { return a === 'yes' ? 'Yes' : a === 'no' ? 'No' : a === 'unsure' ? 'Not sure' : 'Not answered'; }
+
+  function checkState(c, a) {
+    if (a !== 'yes' && a !== 'no' && a !== 'unsure') return 'none';
+    if (a === 'unsure') return 'unsure';
+    return a === c.risk ? 'flag' : 'ok';
+  }
+
+  function domainCheck(rec) {
+    var ed = isEmail(rec.recruiterEmail) ? emailDomain(rec.recruiterEmail) : '';
+    var cd = hostOf(normUrl(rec.website));
+    if (!ed || !cd) return { state: 'unknown', ed: ed, cd: cd };
+    if (FREE_DOMAINS.indexOf(ed) > -1) return { state: 'free', ed: ed, cd: cd };
+    if (ed === cd || ed.slice(-(cd.length + 1)) === '.' + cd || cd.slice(-(ed.length + 1)) === '.' + ed) return { state: 'match', ed: ed, cd: cd };
+    return { state: 'mismatch', ed: ed, cd: cd };
+  }
+
+  /* status per key item: verified (student recorded a source), unverified (info given, nothing confirmed), missing (no info) */
+  function verification(rec) {
+    var v = rec.verification || {};
+    var provided = {
+      website: len(rec.website) > 0,
+      contact: len(rec.companyContact) > 0 || len(rec.address) > 0,
+      careers: len(rec.applyLink) > 0,
+      registration: false,
+      recruiter: len(rec.recruiterEmail) > 0 || len(rec.recruiterName) > 0
+    };
+    return VERIFY_ITEMS.map(function (it) {
+      var r = v[it.key] || null;
+      var hasRec = !!(r && r.source && r.link && r.date);
+      return { key: it.key, label: it.label, icon: it.icon, where: it.where, record: hasRec ? r : null,
+        provided: provided[it.key], status: hasRec ? 'verified' : provided[it.key] ? 'unverified' : 'missing' };
+    });
+  }
+
+  function r1(n) { return Math.round(n * 10) / 10; }
+
+  function assess(rec) {
+    var checks = rec.checks || {};
+    var flagged = [], unsure = [], unanswered = [], okList = [], answered = 0;
+    CHECKS.forEach(function (c) {
+      var st = checkState(c, checks[c.id]);
+      if (st === 'none') unanswered.push(c); else answered++;
+      if (st === 'flag') flagged.push(c);
+      else if (st === 'unsure') unsure.push(c);
+      else if (st === 'ok') okList.push(c);
+    });
+
+    var derived = [];
+    var fee = num(rec.fee);
+    var dc = domainCheck(rec);
+    if (fee !== null && fee > 0 && checks.q1 !== 'yes' && checks.q2 !== 'yes') {
+      derived.push({ id: 'd_fee', text: 'A fee is listed in the details you entered', weight: 3, serious: true,
+        detail: 'You entered a fee of ' + money(rec.fee, rec.currency) + '. ' + (checks.q2 === 'no'
+          ? 'Your checklist says no fees are required, so one of the two is wrong. Please reconcile them.'
+          : 'Fees paid before starting are a common feature of internship scams. Confirm exactly what the fee covers and who receives it.') });
+    }
+    if (dc.state === 'mismatch') {
+      derived.push({ id: 'd_domain', text: 'Recruiter email domain differs from the company website', weight: 2, serious: false,
+        detail: 'The recruiter writes from ' + dc.ed + ' but the website is ' + dc.cd + '. Agencies and subsidiaries can explain this, so confirm it directly with the company.' });
+    }
+    if (dc.state === 'free') {
+      derived.push({ id: 'd_free', text: 'Recruiter uses a free email service', weight: 1.5, serious: false,
+        detail: 'The recruiter writes from ' + dc.ed + ', a free email provider. Some genuine recruiters do this, but an address on the company domain is easier to verify.' });
+    }
+    if (len(rec.website) === 0) {
+      derived.push({ id: 'd_site', text: 'No company website was provided', weight: 1, serious: false,
+        detail: 'Without a website there is nothing to compare the recruiter and offer against.' });
+    }
+
+    var score = 0, seriousCount = 0;
+    flagged.forEach(function (c) { score += c.weight; if (c.serious) seriousCount++; });
+    derived.forEach(function (d) { score += d.weight; if (d.serious) seriousCount++; });
+    unsure.forEach(function (c) { score += c.weight * 0.5; });
+    score = r1(score);
+    var totalFlags = flagged.length + derived.length;
+
+    var vs = verification(rec);
+    var verified = vs.filter(function (x) { return x.status === 'verified'; }).length;
+    var unverified = vs.filter(function (x) { return x.status === 'unverified'; }).length;
+    var missing = vs.filter(function (x) { return x.status === 'missing'; }).length;
+
+    var level, why;
+    var incomplete = answered < 5;
+    if (seriousCount >= 2 || (seriousCount >= 1 && totalFlags >= 3) || score >= 12) {
+      level = 'high';
+      why = seriousCount >= 2
+        ? 'Two or more serious warning signs were identified, both related to payment before starting.'
+        : seriousCount >= 1 && totalFlags >= 3
+          ? 'A serious warning sign appears together with ' + (totalFlags - 1) + ' other warning sign' + (totalFlags - 1 === 1 ? '' : 's') + '.'
+          : 'The combined weight of the warning signs is high (concern score ' + score + ').';
+    } else if (!incomplete && answered >= 8 && seriousCount === 0 && score <= 2.5 && verified >= 2) {
+      level = 'low';
+      why = 'No serious warning signs were found, at least 8 of 10 checklist questions were answered, the concern score is low (' + score + ') and ' + verified + ' key items have a recorded source. This does not guarantee legitimacy.';
+    } else {
+      level = 'review';
+      var blockers = [];
+      if (incomplete) blockers.push('only ' + answered + ' of 10 checklist questions are answered');
+      else if (answered < 8) blockers.push('fewer than 8 checklist questions are answered');
+      if (seriousCount === 1) blockers.push('one serious warning sign needs to be resolved');
+      if (totalFlags > 0 && seriousCount === 0) blockers.push(totalFlags + ' warning sign' + (totalFlags === 1 ? '' : 's') + ' ' + (totalFlags === 1 ? 'was' : 'were') + ' identified');
+      if (unsure.length) blockers.push(unsure.length + ' answer' + (unsure.length === 1 ? ' is' : 's are') + ' marked Not sure');
+      if (verified < 2) blockers.push('fewer than 2 key items have a recorded source');
+      why = 'This is not high concern, but ' + (blockers.length ? blockers.join('; ') : 'some information is still unconfirmed') + '.';
+    }
+
+    var next = [];
+    if (seriousCount > 0 || fee > 0 || checks.q1 === 'yes' || checks.q2 === 'yes') {
+      next.push('Do not pay any fee, deposit or "refundable" charge, and do not share ID documents, bank details or one-time passwords, until you have verified the company independently.');
+    }
+    if (dc.state === 'mismatch' || dc.state === 'free') {
+      next.push('Ask the recruiter to write from an address on the company\'s own domain, then confirm the recruiter by contacting the company through the details on its official website.');
+    }
+    var vmap = {};
+    vs.forEach(function (x) { vmap[x.key] = x; });
+    if (vmap.careers.status !== 'verified') {
+      next.push('Find the careers page by starting from the company\'s own website (not a link in a message) and check that this role is listed.');
+    }
+    if (vmap.registration.status !== 'verified') {
+      next.push('Look up the company in your country\'s official registry and record the source under Verification Sources.');
+    }
+    if (vmap.recruiter.status !== 'verified') {
+      next.push('Confirm the recruiter works there, for example through the company\'s official team page or by asking HR through an official channel.');
+    }
+    if (checks.q3 === 'no' || checks.q3 === 'unsure') {
+      next.push('Ask for a written description of the tasks, the person you would report to and what you are expected to deliver.');
+    }
+    if (checks.q10 !== 'yes') {
+      next.push('Request a written offer with role, duration, stipend and conditions before you accept or share personal documents.');
+    }
+    if (unanswered.length) {
+      next.push('Answer the remaining ' + unanswered.length + ' checklist question' + (unanswered.length === 1 ? '' : 's') + ' so the assessment reflects everything you know.');
+    }
+    next.push('Talk to your college placement cell or a mentor before deciding. If you believe a posting is a scam, report it on the platform where you found it.');
+    if (level === 'low') next = next.slice(-4);
+
+    /* needle position 0..1 within the band of the level, so the dial always agrees with the label */
+    function clamp(x, a, b) { return Math.max(a, Math.min(b, x)); }
+    var needle = level === 'low' ? 0.05 + clamp(score / 2.5, 0, 1) * 0.23
+      : level === 'review' ? 0.38 + clamp(score / 9, 0, 1) * 0.24
+        : 0.70 + clamp((score - 4) / 12, 0, 1) * 0.26;
+
+    return { answered: answered, flagged: flagged, unsure: unsure, unanswered: unanswered, okList: okList, derived: derived,
+      seriousCount: seriousCount, totalFlags: totalFlags, warningCount: totalFlags, score: score, level: level, why: why,
+      incomplete: incomplete, verified: verified, unverified: unverified, missing: missing, vs: vs, domain: dc,
+      next: next, needle: needle };
+  }
+
+  /* ---------- validation ---------- */
+  function validateStep(step, r) {
+    var e = {};
+    if (step === 0) {
+      if (len(r.company) < 2) e.company = 'Enter the company name (at least 2 characters).';
+      else if (len(r.company) > 80) e.company = 'Keep the company name under 80 characters.';
+      if (len(r.role) < 2) e.role = 'Enter the internship role, for example Software Development Intern.';
+      else if (len(r.role) > 80) e.role = 'Keep the role under 80 characters.';
+      if (!len(r.website)) e.website = 'Enter the company website so the recruiter\'s email domain can be compared.';
+      else if (!normUrl(r.website)) e.website = 'Enter a valid web address, such as company.com or https://company.com.';
+      if (len(r.applyLink) && !normUrl(r.applyLink)) e.applyLink = 'This does not look like a valid link. Paste the full address of the application page.';
+      if (len(r.address) > 200) e.address = 'Keep the address under 200 characters.';
+      if (len(r.companyContact) > 200) e.companyContact = 'Keep the contact details under 200 characters.';
+    } else if (step === 1) {
+      if (len(r.recruiterName) < 2) e.recruiterName = 'Enter the recruiter\'s name as it appears in their message.';
+      if (!len(r.recruiterEmail)) e.recruiterEmail = 'Enter the recruiter\'s email address.';
+      else if (!isEmail(r.recruiterEmail)) e.recruiterEmail = 'Enter a valid email address, such as name@company.com.';
+      if (len(r.recruiterPhone)) {
+        var t = r.recruiterPhone.trim(), d = t.replace(/\D/g, '');
+        if (!/^[+()\-.\s\d]+$/.test(t) || d.length < 7 || d.length > 15) e.recruiterPhone = 'Enter a phone number with 7 to 15 digits, or leave it blank.';
+      }
+    } else if (step === 2) {
+      if (len(r.description) > 0 && len(r.description) < 20) e.description = 'Add a little more detail (at least 20 characters) or leave this blank.';
+      else if (len(r.description) > 2000) e.description = 'Keep the description under 2,000 characters.';
+      if (!validAmount(r.stipend)) e.stipend = 'Enter an amount of 0 or more using numbers only, for example 15000.';
+      if (!validAmount(r.fee)) e.fee = 'Enter an amount of 0 or more using numbers only, or leave it blank if there is no fee.';
+      if (len(r.duration) > 60) e.duration = 'Keep the duration under 60 characters.';
+      if (len(r.extra) > 1000) e.extra = 'Keep additional information under 1,000 characters.';
+    }
+    return e;
+  }
+
+  function emptyRecord() {
+    var now = new Date().toISOString();
+    return { id: 'draft', demo: false, createdAt: now, updatedAt: now, company: '', role: '', website: '', applyLink: '',
+      address: '', companyContact: '', recruiterName: '', recruiterEmail: '', recruiterPhone: '', description: '',
+      currency: 'INR', stipend: '', duration: '', fee: '', extra: '', siteCheck: null, checks: {}, verification: {} };
+  }
+
+  /* ---------- demonstration data (fictional) ---------- */
+  function demoRecords() {
+    var base = emptyRecord();
+    function mk(o) { var r = JSON.parse(JSON.stringify(base)); for (var k in o) r[k] = o[k]; r.demo = true; return r; }
+    var DEMO_NOTE = 'Sample entry for the demonstration. Not a real check.';
+    return [
+      mk({ id: 'demo-brightpath', createdAt: '2026-11-22T09:10:00.000Z', updatedAt: '2026-11-22T09:10:00.000Z',
+        company: 'BrightPath Digital (demo)', role: 'Web Development Intern',
+        website: 'https://brightpath-demo.example/', applyLink: 'https://brightpath-demo.example/register-now',
+        address: '', companyContact: '',
+        recruiterName: 'Rohan Mehta', recruiterEmail: 'brightpath.careers@outlook.com', recruiterPhone: '+91 00000 00000',
+        description: 'Build websites for clients and earn a high stipend from day one. No experience needed. Limited seats, confirm your seat today.',
+        currency: 'INR', stipend: '60000', duration: '', fee: '4999',
+        extra: 'The fee is described as a "registration and training kit charge", payable before the joining letter is issued.',
+        checks: { q1: 'yes', q2: 'yes', q3: 'no', q4: 'no', q5: 'unsure', q6: 'yes', q7: 'yes', q8: 'no', q9: 'no', q10: 'unsure' },
+        verification: {} }),
+      mk({ id: 'demo-cloudsphere', createdAt: '2026-11-24T11:40:00.000Z', updatedAt: '2026-11-24T11:40:00.000Z',
+        company: 'CloudSphere Technologies (demo)', role: 'Cloud Computing Intern',
+        website: 'https://cloudsphere-demo.example/', applyLink: 'https://cloudsphere-demo.example/apply',
+        address: 'Level 4, Demo Tower, Sector 62, Noida (fictional address)', companyContact: '',
+        recruiterName: 'Neha Kapoor', recruiterEmail: 'cloudsphere.hr@gmail.com', recruiterPhone: '',
+        description: 'Assist the infrastructure team with cloud migration tasks and monitoring dashboards. Exposure to AWS and Docker. Further details are shared after you join the WhatsApp group.',
+        currency: 'INR', stipend: '12000', duration: '3 months', fee: '',
+        extra: 'The recruiter asked for a reply within 24 hours to hold the slot.',
+        checks: { q1: 'no', q2: 'no', q3: 'unsure', q4: 'no', q5: 'unsure', q6: 'no', q7: 'yes', q8: 'unsure', q9: 'yes', q10: 'unsure' },
+        siteCheck: 'loads',
+        verification: { website: { source: 'Company website (demo)', link: 'https://cloudsphere-demo.example/', date: '2026-11-24', note: DEMO_NOTE } } }),
+      mk({ id: 'demo-technova', createdAt: '2026-11-25T10:30:00.000Z', updatedAt: '2026-11-25T10:30:00.000Z',
+        company: 'TechNova Solutions (demo)', role: 'Software Development Intern',
+        website: 'https://technova-demo.example/', applyLink: 'https://technova-demo.example/careers/software-development-intern',
+        address: '12 Example Park, Bengaluru (fictional address)', companyContact: 'hr@technova-demo.example, +91 00000 11111 (fictional)',
+        recruiterName: 'Priya Menon', recruiterEmail: 'priya.menon@technova-demo.example', recruiterPhone: '',
+        description: 'Join the platform engineering team on a customer-facing scheduling app. Tasks include building REST endpoints in Node.js, writing unit tests, taking part in code reviews and presenting at weekly sprint demos. A named mentor is assigned and a written learning plan is shared before the start date.',
+        currency: 'INR', stipend: '25000', duration: '6 months', fee: '',
+        extra: 'Remote-first with a monthly in-person day. Offer letter issued after the interview round.',
+        checks: { q1: 'no', q2: 'no', q3: 'yes', q4: 'yes', q5: 'yes', q6: 'no', q7: 'no', q8: 'yes', q9: 'yes', q10: 'yes' },
+        siteCheck: 'loads',
+        verification: {
+          website: { source: 'Company website (demo)', link: 'https://technova-demo.example/', date: '2026-11-23', note: DEMO_NOTE },
+          contact: { source: 'Contact page (demo)', link: 'https://technova-demo.example/contact', date: '2026-11-23', note: DEMO_NOTE },
+          careers: { source: 'Careers page (demo)', link: 'https://technova-demo.example/careers/software-development-intern', date: '2026-11-23', note: DEMO_NOTE },
+          recruiter: { source: 'Team page (demo)', link: 'https://technova-demo.example/team', date: '2026-11-24', note: DEMO_NOTE }
+        } })
+    ];
+  }
+
+  function summaryText(rec, a) {
+    var m = LEVELS[a.level];
+    var lines = [];
+    lines.push('Internship Trust Check summary (prototype, not a guarantee)');
+    lines.push(rec.company + ' - ' + rec.role);
+    lines.push('Assessment: ' + m.label);
+    lines.push(m.desc);
+    lines.push('Warning signs: ' + a.warningCount + ' | Verified: ' + a.verified + ' | Unverified: ' + a.unverified + ' | Missing: ' + a.missing);
+    lines.push('Why: ' + a.why);
+    if (a.flagged.length || a.derived.length) {
+      lines.push('Warning signs identified:');
+      a.flagged.forEach(function (c) { lines.push('- ' + c.text + ' (answered ' + ansLabel(rec.checks[c.id]) + ')'); });
+      a.derived.forEach(function (d) { lines.push('- ' + d.text); });
+    }
+    lines.push('Next steps:');
+    a.next.forEach(function (n) { lines.push('- ' + n); });
+    return lines.join('\n');
+  }
+
+  var API = { LEVELS: LEVELS, CHECKS: CHECKS, VERIFY_ITEMS: VERIFY_ITEMS, CURRENCIES: CURRENCIES, normUrl: normUrl, hostOf: hostOf,
+    isEmail: isEmail, num: num, money: money, ansLabel: ansLabel, checkState: checkState, domainCheck: domainCheck,
+    verification: verification, assess: assess, validateStep: validateStep, emptyRecord: emptyRecord, demoRecords: demoRecords,
+    summaryText: summaryText, len: len };
+  if (typeof module !== 'undefined' && module.exports) module.exports = API; else root.ITC = API;
+})(typeof window !== 'undefined' ? window : globalThis);
+/* ===== Internship Trust Check: interface ===== */
+(function () {
+  'use strict';
+  var L = window.ITC;
+  function $(s, r) { return (r || document).querySelector(s); }
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function ic(n, c) { return '<i data-lucide="' + n + '" class="ic' + (c ? ' ' + c : '') + '" aria-hidden="true"></i>'; }
+  var reduced = false;
+  try { reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+
+  /* ---------- storage (localStorage with in-memory fallback) ---------- */
+  var Store = {
+    ok: true, corrupted: false, mem: {},
+    get: function (k, fb) {
+      try {
+        var raw = window.localStorage.getItem(k);
+        if (raw === null) return Object.prototype.hasOwnProperty.call(Store.mem, k) ? Store.mem[k] : fb;
+        try { return JSON.parse(raw); } catch (e) { Store.corrupted = true; return fb; }
+      } catch (e) {
+        Store.ok = false;
+        return Object.prototype.hasOwnProperty.call(Store.mem, k) ? Store.mem[k] : fb;
+      }
+    },
+    set: function (k, v) { Store.mem[k] = v; try { window.localStorage.setItem(k, JSON.stringify(v)); } catch (e) { Store.ok = false; } },
+    del: function (k) { delete Store.mem[k]; try { window.localStorage.removeItem(k); } catch (e) { Store.ok = false; } }
+  };
+  var K = { recs: 'itc.records.v1', draft: 'itc.draft.v1', seeded: 'itc.seeded.v1', cmp: 'itc.compare.v1' };
+
+  var VIEWS = ['dashboard', 'new', 'review', 'checklist', 'sources', 'assess', 'saved', 'compare', 'feedback', 'about'];
+  var FLOW = ['new', 'review', 'checklist', 'sources', 'assess'];
+  var FLOW_LABELS = ['Details', 'Company and recruiter', 'Warning signs', 'Verification sources', 'Assessment'];
+  var TITLES = { dashboard: 'Dashboard', 'new': 'New Internship Check', review: 'Company and Recruiter Review', checklist: 'Warning Signs',
+    sources: 'Verification Sources', assess: 'Final Assessment', saved: 'Saved Internships', compare: 'Compare Internships',
+    feedback: 'Prototype Feedback', about: 'About the Platform' };
+  var FORM_STEPS = [
+    { t: 'Company and role', d: 'Which company is offering the internship and where you found it.' },
+    { t: 'Recruiter', d: 'Who contacted you and how.' },
+    { t: 'Offer details', d: 'What the internship involves, what it pays and what it costs.' }
+  ];
+
+  var S = { view: 'dashboard', loading: true, generating: false, formStep: 0, errors: {}, menu: false, records: [], draft: null,
+    workingId: null, compare: [], filter: 'all', verifyOpen: null, verifyErr: {}, confirm: null, showSummary: false, notice: '' };
+  var genT = null, toastT = null;
+
+  /* ---------- data ---------- */
+  function fix(r) {
+    var b = L.emptyRecord();
+    for (var k in b) if (r[k] === undefined) r[k] = b[k];
+    if (!r.checks || typeof r.checks !== 'object') r.checks = {};
+    if (!r.verification || typeof r.verification !== 'object') r.verification = {};
+    return r;
+  }
+  function load() {
+    var recs = Store.get(K.recs, null);
+    var seeded = Store.get(K.seeded, false);
+    if (!Array.isArray(recs)) recs = [];
+    recs = recs.filter(function (r) { return r && typeof r === 'object' && r.id; }).map(fix);
+    if (!seeded && recs.length === 0) { recs = L.demoRecords(); Store.set(K.recs, recs); Store.set(K.seeded, true); }
+    S.records = recs;
+    var d = Store.get(K.draft, null);
+    S.draft = d && typeof d === 'object' ? fix(d) : null;
+    var c = Store.get(K.cmp, []);
+    S.compare = Array.isArray(c) ? c.filter(function (id) { return recs.some(function (r) { return r.id === id; }); }) : [];
+    if (Store.corrupted) S.notice = 'Some saved data could not be read, so it was reset. Demonstration data has been restored.';
+  }
+  function persistRecords() { Store.set(K.recs, S.records); }
+  function persistDraft() { if (S.draft) Store.set(K.draft, S.draft); else Store.del(K.draft); }
+  function persistCompare() { Store.set(K.cmp, S.compare); }
+  function working() {
+    if (S.workingId === 'draft') return S.draft;
+    for (var i = 0; i < S.records.length; i++) if (S.records[i].id === S.workingId) return S.records[i];
+    return null;
+  }
+  function touch(rec) {
+    rec.updatedAt = new Date().toISOString();
+    if (rec.id === 'draft') persistDraft(); else persistRecords();
+  }
+  function today() { return new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10); }
+  function fmtDate(iso) {
+    if (!iso) return '';
+    var d = new Date(/^\d{4}-\d{2}-\d{2}$/.test(iso) ? iso + 'T00:00:00' : iso);
+    return isNaN(d) ? '' : d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+  }
+  function hasContent(r) { return !!(r && (L.len(r.company) || L.len(r.role) || L.len(r.website) || L.len(r.recruiterName))); }
+  function initials(n) {
+    var w = String(n || '?').replace(/\(.*?\)/g, '').trim().split(/\s+/);
+    return ((w[0] || '?')[0] + (w[1] ? w[1][0] : '')).toUpperCase();
+  }
+  function disp(u) { return String(u || '').replace(/^https?:\/\//, '').replace(/\/$/, ''); }
+
+  /* ---------- small view helpers ---------- */
+  function chip(kind, text, icon) { return '<span class="chip chip-' + kind + '">' + (icon ? ic(icon) : '') + esc(text) + '</span>'; }
+  function levelPill(level) {
+    var k = { low: 'ok', review: 'warn', high: 'bad' }[level], i = { low: 'circle-check', review: 'circle-alert', high: 'triangle-alert' }[level];
+    return chip(k, L.LEVELS[level].short, i);
+  }
+  function tag(k) {
+    var m = { verified: ['ok', 'Verified', 'badge-check'], user: ['info', 'User Provided', 'user-round'], unverified: ['mute', 'Unverified', 'circle-help'],
+      missing: ['warn', 'Not provided', 'circle-dashed'], unavailable: ['mute', 'Verification unavailable', 'ban'],
+      computed: ['mute', 'Computed from your entries', 'calculator'], student: ['info', 'Student-reported', 'user-round'] }[k];
+    return chip(m[0], m[1], m[2]);
+  }
+  function demoChip(r) { return r && r.demo ? '<span class="chip chip-demo">Demo data</span>' : ''; }
+  function val(v) { return L.len(v) ? esc(v) : '<span class="muted">Not provided</span>'; }
+  function link(u) { return u ? '<a href="' + esc(u) + '" target="_blank" rel="noopener noreferrer">' + esc(disp(u)) + '</a>' : '<span class="muted">Not provided</span>'; }
+  function statusChip(st) {
+    return st === 'verified' ? tag('verified') : st === 'unverified' ? tag('unverified') : chip('warn', 'Missing', 'circle-dashed');
+  }
+  function ansChip(c, a) {
+    var st = L.checkState(c, a);
+    if (st === 'none') return chip('mute', 'Not answered');
+    return chip(st === 'flag' ? 'bad' : st === 'unsure' ? 'warn' : 'ok', L.ansLabel(a));
+  }
+  function banner(kind, icon, html, actions) {
+    return '<div class="banner banner-' + kind + '" role="note">' + ic(icon) + '<div class="banner-body">' + html + '</div>' + (actions ? '<div class="banner-actions">' + actions + '</div>' : '') + '</div>';
+  }
+  function emptyState(icon, title, text, actions) {
+    return '<div class="card"><div class="empty">' + ic(icon) + '<h3>' + esc(title) + '</h3><p>' + text + '</p>' + (actions ? '<div class="btn-row" style="justify-content:center;margin-top:6px">' + actions + '</div>' : '') + '</div></div>';
+  }
+  function head(title, sub, actions, eyebrow) {
+    return '<div class="page-head"><div>' + (eyebrow ? '<div class="eyebrow">' + esc(eyebrow) + '</div>' : '') + '<h1 id="page-h1" tabindex="-1">' + esc(title) + '</h1>' + (sub ? '<p>' + sub + '</p>' : '') + '</div>' + (actions ? '<div class="btn-row">' + actions + '</div>' : '') + '</div>';
+  }
+  function demoBanner(r) {
+    return r && r.demo ? banner('info', 'flask-conical', '<b>Fictional demonstration company.</b> Everything about <b>' + esc(r.company) + '</b> is invented for the presentation. It is not a real business and none of its verification records are real checks.') : '';
+  }
+  function stepper() {
+    var idx = FLOW.indexOf(S.view);
+    return '<nav class="stepper" aria-label="Check progress"><ol>' + FLOW.map(function (v, i) {
+      var st = i < idx ? 'done' : i === idx ? 'cur' : 'todo';
+      return '<li class="st ' + st + '"><button type="button" data-act="step" data-view="' + v + '"' + (i === idx ? ' aria-current="step"' : '') + '><span class="st-n">' + (st === 'done' ? '<svg class="ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>' : (i + 1)) + '</span><span class="st-l">' + FLOW_LABELS[i] + '</span></button></li>';
+    }).join('') + '</ol></nav>';
+  }
+  function workingHeader(rec) {
+    return '<div style="display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:-8px 0 18px;color:var(--ink-2)">' + ic('building-2', 'ic-sm') +
+      '<b>' + esc(rec.company || 'Untitled internship') + '</b>' + (rec.role ? '<span class="muted">' + esc(rec.role) + '</span>' : '') +
+      (rec.id === 'draft' ? chip('mute', 'Unsaved draft') : chip('ok', 'Saved', 'bookmark-check')) + demoChip(rec) + '</div>';
+  }
+
+  /* ---------- navigation ---------- */
+  function go(view, o) {
+    o = o || {};
+    if (VIEWS.indexOf(view) < 0) view = 'dashboard';
+    var prev = S.view;
+    S.view = view; S.menu = false; S.verifyOpen = null; S.confirm = null; S.showSummary = false;
+    if (view === 'assess' && prev !== 'assess') {
+      S.generating = true; clearTimeout(genT);
+      genT = setTimeout(function () { S.generating = false; if (S.view === 'assess') render(true); }, reduced ? 120 : 1100);
+    }
+    if (view === 'new' && o.step != null) S.formStep = o.step;
+    try { if (location.hash.slice(1) !== view) location.hash = view; } catch (e) {}
+    render(false);
+  }
+  function startNew() {
+    if (!S.draft) { S.draft = L.emptyRecord(); persistDraft(); S.formStep = 0; }
+    S.workingId = 'draft'; S.errors = {};
+    go('new');
+  }
+  function firstInvalid(rec) {
+    for (var s = 0; s < 3; s++) { var e = L.validateStep(s, rec); if (Object.keys(e).length) return { step: s, errors: e }; }
+    return null;
+  }
+  function openRecord(id, view) { S.workingId = id; go(view || 'review'); }
+
+  /* ---------- toast ---------- */
+  function toast(msg) {
+    var t = $('#toast'); if (!t) return;
+    t.textContent = msg; t.classList.add('show');
+    clearTimeout(toastT); toastT = setTimeout(function () { t.classList.remove('show'); }, 2800);
+  }
+
+  /* ---------- shell ---------- */
+  function shell(content) {
+    var active = { dashboard: 'dashboard', 'new': 'new', review: 'new', assess: 'new', checklist: 'checklist', sources: 'sources', saved: 'saved', compare: 'compare', feedback: 'feedback', about: 'about' }[S.view];
+    var items = [['dashboard', 'layout-dashboard', 'Dashboard'], ['new', 'circle-plus', 'New Internship Check'], ['sources', 'file-search', 'Verification Sources'],
+      ['checklist', 'triangle-alert', 'Warning Signs'], ['saved', 'bookmark', 'Saved Internships'], ['compare', 'git-compare', 'Compare Internships'], ['about', 'info', 'About the Platform']];
+    var nav = items.map(function (it) {
+      var badge = it[0] === 'saved' && S.records.length ? '<span class="nav-badge">' + S.records.length + '</span>' : it[0] === 'compare' && S.compare.length ? '<span class="nav-badge">' + S.compare.length + '</span>' : '';
+      return '<button type="button" class="nav-item' + (active === it[0] ? ' active' : '') + '" data-act="go" data-view="' + it[0] + '"' + (active === it[0] ? ' aria-current="page"' : '') + '>' + ic(it[1]) + '<span>' + it[2] + '</span>' + badge + '</button>';
+    }).join('');
+    var warn = '';
+    if (!Store.ok) warn += banner('warn', 'hard-drive', '<b>Browser storage is unavailable.</b> You can keep working, but your entries will be lost when you close or refresh this page.');
+    if (S.notice) warn += banner('info', 'info', esc(S.notice), '<button type="button" class="btn btn-secondary btn-sm" data-act="dismiss-notice">Dismiss</button>');
+    return '<div class="app' + (S.menu ? ' menu-open' : '') + '">' +
+      '<aside class="side" id="side" aria-label="Main navigation"><div class="brand"><div class="brand-mark">' +
+      '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg></div>' +
+      '<div><div class="brand-name">Internship<br>Trust Check</div><div class="brand-sub">Student prototype</div></div></div>' +
+      '<div class="nav-label">Workspace</div>' + nav +
+      '<div class="nav-label">Product</div><button type="button" class="nav-item' + (active === 'feedback' ? ' active' : '') + '" data-act="go" data-view="feedback"' + (active === 'feedback' ? ' aria-current="page"' : '') + '>' + ic('message-square-text') + '<span>Prototype Feedback</span></button>' +
+      '<div class="side-foot"><strong>Guidance, not a verdict.</strong><br>Results show warning signs from what you enter. They never prove a company is genuine or fraudulent.</div></aside>' +
+      '<div class="scrim" data-act="menu-close"></div>' +
+      '<div class="main-wrap"><header class="top"><button type="button" class="menu-btn" data-act="menu-open" aria-label="Open navigation"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>' +
+      '<span class="top-title">' + esc(TITLES[S.view]) + '</span><span class="grow"></span>' +
+      '<button type="button" class="btn btn-primary btn-sm" data-act="new-check">' + ic('circle-plus', 'ic-sm') + 'New Internship Check</button></header>' +
+      '<main class="main page-in" id="main">' + warn + content + '</main></div></div>';
+  }
+
+  /* ---------- dashboard ---------- */
+  function vDashboard() {
+    if (S.loading) {
+      return '<div class="sk" style="height:34px;width:220px;margin-bottom:22px"></div><div class="sk" style="height:170px;margin-bottom:20px;border-radius:20px"></div>' +
+        '<div class="grid stats">' + [1, 2, 3, 4].map(function () { return '<div class="sk" style="height:112px;border-radius:16px"></div>'; }).join('') + '</div>' +
+        '<div class="sk" style="height:260px;margin-top:20px;border-radius:16px"></div><span class="sr" role="status">Loading your dashboard</span>';
+    }
+    var recs = S.records, evaluated = 0, warns = 0, cnt = { low: 0, review: 0, high: 0 };
+    recs.forEach(function (r) { var a = L.assess(r); if (a.answered === 10) evaluated++; warns += a.warningCount; cnt[a.level]++; });
+    var recent = recs.slice().sort(function (a, b) { return String(b.updatedAt).localeCompare(String(a.updatedAt)); }).slice(0, 5);
+    var draftBanner = S.draft && hasContent(S.draft)
+      ? banner('info', 'pencil-line', '<b>You have a check in progress.</b> ' + esc(S.draft.company || 'Untitled internship') + (S.draft.role ? ' (' + esc(S.draft.role) + ')' : '') + ' has not been saved yet.',
+        '<button type="button" class="btn btn-primary btn-sm" data-act="continue-draft">Continue</button>') : '';
+    var hero = '<section class="hero"><div><h2>Check an internship before you apply</h2><p>Organise the details, work through the warning signs and see what you have and have not been able to confirm. The result tells you what to look at next. It never certifies a company.</p>' +
+      '<div class="btn-row"><button type="button" class="btn btn-light" data-act="new-check">' + ic('circle-plus') + 'New Internship Check</button><button type="button" class="btn btn-ghost" data-act="go" data-view="checklist">See the warning signs</button></div></div>' +
+      '<svg class="hero-art" viewBox="0 0 150 150" fill="none" aria-hidden="true"><path d="M75 12c14 9 30 14 48 14v50c0 34-22 52-48 62C49 128 27 110 27 76V26c18 0 34-5 48-14z" fill="rgba(255,255,255,.08)" stroke="rgba(255,255,255,.55)" stroke-width="3"/><path d="M52 76l16 16 30-34" stroke="#4FD8C4" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg></section>';
+    var tiles = [
+      ['Internships evaluated', evaluated, 'checklist fully answered', 'badge-check', 'ok'],
+      ['Warning signs identified', warns, 'across all saved checks', 'triangle-alert', 'warn'],
+      ['Saved opportunities', recs.length, 'stored in this browser', 'bookmark', 'info'],
+      ['High concern', cnt.high, cnt.high ? 'need independent checks' : 'none at the moment', 'shield-alert', 'bad']
+    ].map(function (t) {
+      return '<div class="card stat"><div class="stat-top"><span>' + t[0] + '</span><span class="stat-ico ' + t[4] + '">' + ic(t[3]) + '</span></div><div class="stat-num">' + t[1] + '</div><div class="stat-sub">' + t[2] + '</div></div>';
+    }).join('');
+    var list = recent.length ? '<ul class="rec-list">' + recent.map(function (r) {
+      var a = L.assess(r);
+      return '<li><button type="button" class="rec-item" data-act="open-record" data-id="' + esc(r.id) + '" data-view="assess"><span class="avatar">' + esc(initials(r.company)) + '</span>' +
+        '<span class="rec-main"><div class="rec-name">' + esc(r.company) + '</div><div class="rec-meta">' + esc(r.role) + ' · updated ' + esc(fmtDate(r.updatedAt)) + '</div></span>' +
+        '<span class="rec-right">' + (a.warningCount ? chip('mute', a.warningCount + ' warning sign' + (a.warningCount === 1 ? '' : 's')) : chip('mute', 'No warning signs')) + levelPill(a.level) + '</span></button></li>';
+    }).join('') + '</ul>' : '<div class="empty">' + ic('inbox') + '<h3>No internships yet</h3><p>Start a check, or load the three fictional demonstration internships to see how the assessment and comparison work.</p><div class="btn-row"><button type="button" class="btn btn-primary" data-act="new-check">New Internship Check</button><button type="button" class="btn btn-secondary" data-act="load-demo">Load demo data</button></div></div>';
+    var total = recs.length || 1;
+    var mix = recs.length ? '<div class="mixbar" role="img" aria-label="' + cnt.low + ' low concern, ' + cnt.review + ' needs further review, ' + cnt.high + ' high concern">' +
+      (cnt.low ? '<span class="mix-ok" style="flex-grow:' + cnt.low + '"></span>' : '') + (cnt.review ? '<span class="mix-warn" style="flex-grow:' + cnt.review + '"></span>' : '') + (cnt.high ? '<span class="mix-bad" style="flex-grow:' + cnt.high + '"></span>' : '') + '</div>' +
+      '<div class="legend"><div><i style="background:var(--ok-solid)"></i>Low concern<b>' + cnt.low + '</b></div><div><i style="background:var(--warn-solid)"></i>Needs further review<b>' + cnt.review + '</b></div><div><i style="background:var(--bad-solid)"></i>High concern<b>' + cnt.high + '</b></div></div>' : '<p class="muted">The mix appears once you have saved an internship.</p>';
+    return head('Dashboard', 'Your internship checks at a glance.', '', 'Overview') + draftBanner + hero +
+      '<div class="grid stats" style="margin-bottom:20px">' + tiles + '</div>' +
+      '<div class="cols"><section class="card"><div class="card-head"><h2>' + ic('history') + 'Recently evaluated</h2><button type="button" class="btn btn-ghost btn-sm" data-act="go" data-view="saved">View all</button></div>' + list + '</section>' +
+      '<div class="stack"><section class="card card-pad"><h2 style="margin-bottom:16px">Assessment mix</h2>' + mix + '</section>' +
+      '<section class="card card-pad"><h2 style="margin-bottom:12px">Three rules before you apply</h2><ul class="tight" style="color:var(--ink-2);gap:10px"><li>Never pay to start an internship, even if the amount is called refundable.</li><li>Reach the careers page from the company\'s own website, not from a message.</li><li>Keep conversations on official channels until you hold a written offer.</li></ul></section></div></div>';
+  }
+
+  /* ---------- details form ---------- */
+  function fld(o) {
+    var rec = working(), v = rec[o.name] == null ? '' : rec[o.name], err = S.errors[o.name], id = 'f-' + o.name;
+    var attrs = ' id="' + id + '" data-field="' + o.name + '" autocomplete="off"' + (o.ph ? ' placeholder="' + esc(o.ph) + '"' : '') + (err ? ' aria-invalid="true"' : '') +
+      ' aria-describedby="' + id + '-h ' + id + '-e"' + (o.max ? ' maxlength="' + o.max + '"' : '') + (o.mode ? ' inputmode="' + o.mode + '"' : '');
+    var ctl;
+    if (o.type === 'textarea') ctl = '<textarea' + attrs + ' rows="' + (o.rows || 4) + '">' + esc(v) + '</textarea>';
+    else if (o.type === 'select') ctl = '<select' + attrs + '>' + o.options.map(function (op) { return '<option value="' + op[0] + '"' + (op[0] === v ? ' selected' : '') + '>' + esc(op[1]) + '</option>'; }).join('') + '</select>';
+    else ctl = '<input type="' + (o.type || 'text') + '"' + attrs + ' value="' + esc(v) + '">';
+    return '<div class="fld' + (o.span ? ' span-2' : '') + (err ? ' invalid' : '') + '"><label for="' + id + '">' + esc(o.label) + (o.req ? ' <span class="req" aria-hidden="true">*</span>' : ' <span class="opt">optional</span>') + '</label>' + ctl +
+      '<div class="hint" id="' + id + '-h">' + (o.hint || '') + '</div><div class="err" id="' + id + '-e" role="alert">' + (err ? esc(err) : '') + '</div></div>';
+  }
+  function vNew() {
+    var rec = working();
+    if (!rec) { S.draft = S.draft || L.emptyRecord(); S.workingId = 'draft'; persistDraft(); rec = S.draft; }
+    var st = S.formStep, errCount = Object.keys(S.errors).length;
+    var cur = (rec.currency || 'INR'), sym = L.CURRENCIES[cur] || '';
+    var fields = '';
+    if (st === 0) {
+      fields = fld({ name: 'company', label: 'Company name', req: 1, ph: 'e.g. Orbit Analytics Pvt Ltd', max: 80 }) +
+        fld({ name: 'role', label: 'Internship role', req: 1, ph: 'e.g. Data Analyst Intern', max: 80 }) +
+        fld({ name: 'website', label: 'Company website', req: 1, ph: 'company.com', mode: 'url', hint: 'Use the address from the company\'s own site or a source you trust, not the link in the message.' }) +
+        fld({ name: 'applyLink', label: 'Internship application link', ph: 'https://', mode: 'url', hint: 'The page where you are asked to apply or register.' }) +
+        fld({ name: 'address', label: 'Company address', ph: 'Street, city', max: 200 }) +
+        fld({ name: 'companyContact', label: 'Company contact details', ph: 'Phone or email listed on the official website', max: 200, hint: 'Only what you found on the official site.' });
+    } else if (st === 1) {
+      fields = fld({ name: 'recruiterName', label: 'Recruiter name', req: 1, ph: 'As shown in their message', max: 80 }) +
+        fld({ name: 'recruiterEmail', label: 'Recruiter email', req: 1, type: 'email', mode: 'email', ph: 'name@company.com', hint: 'We compare the email domain with the company website domain.' }) +
+        fld({ name: 'recruiterPhone', label: 'Recruiter contact number', ph: '+91 00000 00000', mode: 'tel', max: 24 });
+    } else {
+      fields = fld({ name: 'description', label: 'Internship description', type: 'textarea', rows: 5, span: 1, max: 2000, ph: 'Tasks, tools, mentor, learning plan...', hint: 'Paste what the posting or recruiter told you. Vague descriptions are worth noting.' }) +
+        '<div class="fld"><label for="f-currency">Currency</label><select id="f-currency" data-field="currency" autocomplete="off">' + Object.keys(L.CURRENCIES).map(function (c) { return '<option value="' + c + '"' + (c === cur ? ' selected' : '') + '>' + c + ' ' + L.CURRENCIES[c] + '</option>'; }).join('') + '</select><div class="hint"></div></div>' +
+        fld({ name: 'stipend', label: 'Offered stipend (per month)', mode: 'decimal', ph: sym + ' 15000', hint: 'Enter 0 for an unpaid internship.' }) +
+        fld({ name: 'duration', label: 'Internship duration', ph: 'e.g. 3 months', max: 60 }) +
+        fld({ name: 'fee', label: 'Registration or training fee', mode: 'decimal', ph: 'Leave blank if none', hint: 'Any amount you are asked to pay, whatever it is called.' }) +
+        fld({ name: 'extra', label: 'Additional information', type: 'textarea', rows: 3, span: 1, max: 1000, ph: 'Anything else that seemed unusual or reassuring' });
+      fields = fields.replace('class="fld"><label for="f-description"', 'class="fld span-2"><label for="f-description"').replace('class="fld"><label for="f-extra"', 'class="fld span-2"><label for="f-extra"');
+    }
+    var errSum = errCount ? '<div class="banner banner-bad" role="alert" id="err-summary">' + ic('circle-alert') + '<div class="banner-body"><b>Please fix ' + errCount + ' field' + (errCount === 1 ? '' : 's') + ' before continuing.</b> The fields are marked below.</div></div>' : '';
+    var dots = '<div class="dots" aria-label="Step ' + (st + 1) + ' of 3">' + [0, 1, 2].map(function (i) { return '<i class="' + (i <= st ? 'on' : '') + '"></i>'; }).join('') + '<span>Step ' + (st + 1) + ' of 3</span></div>';
+    return head(rec.id === 'draft' ? 'New Internship Check' : 'Edit internship details', 'Enter what you know. You can leave optional fields blank and come back later. Your progress is saved as you go.',
+      '<button type="button" class="btn btn-secondary" data-act="fill-sample">' + ic('wand-sparkles') + 'Fill with sample data</button>' + (rec.id === 'draft' && hasContent(rec) ? '<button type="button" class="btn btn-ghost" data-act="start-over">Start over</button>' : ''), 'Step 1 of 5') +
+      stepper() + (rec.id !== 'draft' ? workingHeader(rec) : '') + demoBanner(rec) +
+      '<form id="itc-form" class="card" novalidate><div class="card-head"><div><h2>' + esc(FORM_STEPS[st].t) + '</h2><p class="muted" style="margin-top:4px">' + esc(FORM_STEPS[st].d) + '</p></div>' + dots + '</div>' +
+      '<div class="card-pad">' + errSum + '<div class="formgrid">' + fields + '</div>' +
+      '<div class="form-foot"><div class="btn-row">' + (st > 0 ? '<button type="button" class="btn btn-secondary" data-act="form-back">' + ic('arrow-left') + 'Back</button>' : '') + '</div>' +
+      '<button type="submit" class="btn btn-primary">' + (st < 2 ? 'Save and continue' : 'Save and review company') + ic('arrow-right') + '</button></div></div></form>';
+  }
+
+  /* ---------- review ---------- */
+  function noWorking(title, icon, text, extra) {
+    var saved = S.records.slice(0, 4).map(function (r) {
+      return '<button type="button" class="btn btn-secondary btn-sm" data-act="open-record" data-id="' + esc(r.id) + '" data-view="' + S.view + '">' + esc(r.company) + '</button>';
+    }).join('');
+    return head(title, '', '') + emptyState(icon, 'No internship selected', text,
+      '<button type="button" class="btn btn-primary" data-act="new-check">' + ic('circle-plus') + 'New Internship Check</button>') +
+      (saved ? '<div class="card card-pad" style="margin-top:20px"><h3 style="margin-bottom:12px">Or open a saved internship</h3><div class="btn-row">' + saved + '</div></div>' : '') + (extra || '');
+  }
+  function row(label, valueHtml, tagsHtml, note) {
+    return '<div class="irow"><div class="irow-l">' + esc(label) + '</div><div class="irow-v"><div class="irow-main">' + valueHtml + '</div>' + (note ? '<div class="irow-note">' + note + '</div>' : '') + '</div><div class="irow-t">' + tagsHtml + '</div></div>';
+  }
+  function tagsFor(present, verified) { return verified ? tag('verified') + tag('user') : present ? tag('user') + tag('unverified') : tag('missing'); }
+  function vOf(a, key) { return a.vs.filter(function (x) { return x.key === key; })[0]; }
+  function vNote(x) { return x && x.record ? 'Confirmed by you using ' + esc(x.record.source) + ' on ' + esc(fmtDate(x.record.date)) + '.' : ''; }
+
+  function vReview() {
+    var rec = working();
+    if (!rec) return noWorking('Company and Recruiter Review', 'building-2', 'Start a new check or open a saved one to see how the company and recruiter details line up.');
+    var a = L.assess(rec), dc = a.domain, vw = vOf(a, 'website'), vc = vOf(a, 'contact'), vr = vOf(a, 'recruiter'), vcar = vOf(a, 'careers');
+    var site = rec.siteCheck === 'loads' ? tag('student') + chip('mute', 'Site loads') : rec.siteCheck === 'fails' ? tag('student') + chip('warn', 'Site did not load') : tag('unavailable');
+    var siteNote = 'This prototype cannot check whether a website is online or who owns it. Open it yourself and tell us what you see.' +
+      '<div class="btn-row" style="margin-top:10px">' + (rec.website ? '<a class="btn btn-secondary btn-sm" href="' + esc(rec.website) + '" target="_blank" rel="noopener noreferrer">' + ic('external-link', 'ic-sm') + 'Open website</a>' : '') +
+      '<button type="button" class="btn btn-secondary btn-sm" data-act="site-check" data-v="loads" aria-pressed="' + (rec.siteCheck === 'loads') + '">It loads</button>' +
+      '<button type="button" class="btn btn-secondary btn-sm" data-act="site-check" data-v="fails" aria-pressed="' + (rec.siteCheck === 'fails') + '">It does not load</button>' +
+      (rec.siteCheck ? '<button type="button" class="btn btn-ghost btn-sm" data-act="site-check" data-v="">Clear</button>' : '') + '</div>';
+    var domainVal, domainTag = tag('computed');
+    if (dc.state === 'match') domainVal = chip('ok', 'Matches', 'circle-check') + ' <span>' + esc(dc.ed) + ' matches ' + esc(dc.cd) + '</span>';
+    else if (dc.state === 'mismatch') domainVal = chip('warn', 'Different domain', 'circle-alert') + ' <span>' + esc(dc.ed) + ' does not match ' + esc(dc.cd) + '</span>';
+    else if (dc.state === 'free') domainVal = chip('warn', 'Free email service', 'circle-alert') + ' <span>' + esc(dc.ed) + ' is a free provider, not a company domain</span>';
+    else domainVal = chip('mute', 'Cannot compare') + ' <span>Add both a website and a recruiter email.</span>';
+    var domainNote = dc.state === 'mismatch' ? 'Agencies and subsidiaries can use a different domain. Confirm with the company directly.' : dc.state === 'free' ? 'Some genuine recruiters use free email. An address on the company domain is easier to verify.' : dc.state === 'match' ? 'A matching domain is reassuring but does not prove the sender is who they say they are.' : '';
+    var company = '<section class="card"><div class="card-head"><h2>' + ic('building-2') + 'Company information</h2></div>' +
+      row('Company name', val(rec.company), tagsFor(!!rec.company, false)) +
+      row('Official website', link(rec.website), tagsFor(!!rec.website, vw.status === 'verified'), vNote(vw)) +
+      row('Website availability', '<span class="muted">Not checked automatically</span>', site, siteNote) +
+      row('Company contact information', val(rec.companyContact), tagsFor(!!rec.companyContact, vc.status === 'verified'), vNote(vc)) +
+      row('Company address', val(rec.address), tagsFor(!!rec.address, false)) +
+      row('Application link', link(rec.applyLink), tagsFor(!!rec.applyLink, vcar.status === 'verified'), vNote(vcar)) +
+      row('Available company information', rec.description ? '<span style="font-weight:400;white-space:pre-wrap">' + esc(rec.description) + '</span>' : '<span class="muted">No description entered</span>', tagsFor(!!rec.description, false), rec.role ? 'Role: ' + esc(rec.role) : '') + '</section>';
+    var recruiter = '<section class="card"><div class="card-head"><h2>' + ic('user-round') + 'Recruiter information</h2></div>' +
+      row('Recruiter name', val(rec.recruiterName), tagsFor(!!rec.recruiterName, false)) +
+      row('Email address', val(rec.recruiterEmail), tagsFor(!!rec.recruiterEmail, false)) +
+      row('Contact information', val(rec.recruiterPhone), tagsFor(!!rec.recruiterPhone, false)) +
+      row('Email domain vs company domain', domainVal, domainTag, domainNote) +
+      row('Recruiter independently verified', vr.status === 'verified' ? '<span>Yes, recorded with a source</span>' : '<span>No. ' + '</span>', vr.status === 'verified' ? tag('verified') : tag('unavailable'),
+        vr.status === 'verified' ? vNote(vr) : 'This prototype cannot look up recruiters. If you confirm this person through an official source, record it under Verification Sources.') + '</section>';
+    var legend = '<aside class="card card-pad legend-card sticky-col"><h2 style="margin-bottom:14px">How to read the labels</h2>' +
+      tag('verified') + '<p>You recorded a source and date showing this was confirmed. This prototype never confirms anything by itself.</p>' +
+      tag('user') + '<p>You typed this in. It is only as reliable as where you got it.</p>' +
+      tag('unverified') + '<p>Nobody has independently confirmed it yet.</p>' +
+      tag('unavailable') + '<p>The check needs an external lookup that this prototype does not have, so it was not done.</p>' +
+      '<div class="btn-row" style="margin-top:6px"><button type="button" class="btn btn-secondary btn-sm" data-act="go-step" data-view="new" data-step="0">' + ic('pencil', 'ic-sm') + 'Edit details</button></div></aside>';
+    return head('Company and recruiter review', 'What you entered, how it lines up and what has been confirmed.', '', 'Step 2 of 5') + stepper() + workingHeader(rec) + demoBanner(rec) +
+      '<div class="cols"><div class="stack">' + company + recruiter + '<div class="btn-row" style="justify-content:space-between"><button type="button" class="btn btn-secondary" data-act="go-step" data-view="new" data-step="2">' + ic('arrow-left') + 'Back to details</button><button type="button" class="btn btn-primary" data-act="go" data-view="checklist">Continue to warning signs' + ic('arrow-right') + '</button></div></div>' + legend + '</div>';
+  }
+
+  /* ---------- checklist ---------- */
+  function vChecklist() {
+    var rec = working();
+    if (!rec) {
+      var guide = '<section class="card" style="margin-top:20px"><div class="card-head"><h2>' + ic('book-open') + 'The ten questions and why they matter</h2></div>' +
+        L.CHECKS.map(function (c, i) { return '<div class="theme"><span class="q-n">' + (i + 1) + '</span><div class="theme-main"><b>' + esc(c.text) + '</b><span>' + esc(c.why) + '</span></div></div>'; }).join('') + '</section>';
+      return noWorking('Warning signs', 'triangle-alert', 'The checklist works on one internship at a time. Start a check or open a saved one to answer the ten questions.', guide);
+    }
+    var a = L.assess(rec), m = L.LEVELS[a.level];
+    var qs = L.CHECKS.map(function (c, i) {
+      var ans = rec.checks[c.id], st = L.checkState(c, ans);
+      var btn = function (v, label) {
+        var cls = v === 'unsure' ? 's-unsure' : v === c.risk ? 's-flag' : 's-ok';
+        return '<button type="button" role="radio" class="' + cls + '" aria-checked="' + (ans === v) + '" data-act="answer" data-q="' + c.id + '" data-a="' + v + '" data-fk="' + c.id + '-' + v + '">' + label + '</button>';
+      };
+      var fb = st === 'flag' ? '<div class="q-fb flag">' + ic('triangle-alert') + '<div><b>Warning sign.</b> ' + esc(c.why) + '</div></div>'
+        : st === 'unsure' ? '<div class="q-fb unsure">' + ic('circle-help') + '<div><b>Needs checking.</b> Counted as a partial concern until you find out.</div></div>'
+          : st === 'ok' ? '<div class="q-fb ok">' + ic('circle-check') + '<div>No concern from this answer.</div></div>' : '';
+      return '<article class="card q' + (st !== 'none' ? ' is-' + st : '') + '"><div class="q-top"><span class="q-n">' + (i + 1) + '</span><div><h3>' + esc(c.text) + '</h3><div class="hint">' + esc(c.hint) + '</div></div></div>' +
+        '<div class="seg" role="radiogroup" aria-label="' + esc(c.text) + '">' + btn('yes', 'Yes') + btn('no', 'No') + btn('unsure', 'Not sure') + '</div>' + fb + '</article>';
+    }).join('');
+    var side = '<aside class="card card-pad sticky-col"><h2 style="margin-bottom:12px">Live summary</h2><div class="meter" role="progressbar" aria-valuemin="0" aria-valuemax="10" aria-valuenow="' + a.answered + '"><span style="width:' + (a.answered * 10) + '%"></span></div>' +
+      '<p class="muted" style="margin-top:6px">' + a.answered + ' of 10 answered</p>' +
+      '<div class="kv"><div>Warning signs<b>' + a.warningCount + '</b></div><div>Marked Not sure<b>' + a.unsure.length + '</b></div><div>No concern<b>' + a.okList.length + '</b></div><div>Not answered<b>' + a.unanswered.length + '</b></div></div>' +
+      '<div style="margin-top:18px">' + levelPill(a.level) + '<p class="muted" style="margin-top:8px;font-size:.82rem">' + esc(m.desc) + '</p></div>' +
+      '<div class="btn-row" style="margin-top:18px"><button type="button" class="btn btn-primary" data-act="go" data-view="sources">Continue' + ic('arrow-right') + '</button><button type="button" class="btn btn-ghost btn-sm" data-act="reset-answers">Clear answers</button></div></aside>';
+    return head('Warning-sign checklist', 'Answer what you know. The summary updates as you go.', '', 'Step 3 of 5') + stepper() + workingHeader(rec) + demoBanner(rec) +
+      banner('info', 'info', '<b>A warning sign is not proof of fraud.</b> This checklist is not a scientifically validated fraud detector. It points out patterns that deserve a closer look.') +
+      '<div class="cols"><div class="stack">' + qs + '</div>' + side + '</div>';
+  }
+
+  /* ---------- verification sources ---------- */
+  function vSources() {
+    var rec = working();
+    if (!rec) {
+      var info = '<section class="card card-pad" style="margin-top:20px"><h2 style="margin-bottom:12px">What this section shows</h2><div class="prose"><p><b>A. Official sources.</b> The company website, contact details, careers page, registration record and recruiter identity, each with the source you used.</p><p><b>B. User-provided information.</b> Everything you typed in.</p><p><b>C. Independent verification.</b> Items you confirmed, with source name, link and date.</p><p><b>D. Missing information.</b> What is still unconfirmed and what to do next.</p><p>This prototype does not query external databases. A verification record exists only when you add one.</p></div></section>';
+      return noWorking('Verification sources', 'file-search', 'Verification is recorded per internship. Start a check or open a saved one to see its sources.', info);
+    }
+    var a = L.assess(rec);
+    var sum = '<div class="sumstrip"><div><b style="color:var(--ok)">' + a.verified + '</b><span>Verified with a source</span></div><div><b style="color:var(--ink-2)">' + a.unverified + '</b><span>Unverified</span></div><div><b style="color:var(--warn)">' + a.missing + '</b><span>Missing</span></div><div><b>' + a.answered + '<span style="font-size:1rem;color:var(--ink-3)"> / 10</span></b><span>Checklist answered</span></div></div>';
+    var rowsA = a.vs.map(function (x) {
+      var provided = { website: rec.website, contact: [rec.companyContact, rec.address].filter(Boolean).join(' · '), careers: rec.applyLink, registration: '', recruiter: [rec.recruiterName, rec.recruiterEmail].filter(Boolean).join(' · ') }[x.key];
+      var open = S.verifyOpen === x.key, e = S.verifyErr, r = x.record || {};
+      var form = open ? '<div class="vform" id="vform"><div class="fld ' + (e.source ? 'invalid' : '') + '"><label for="vf-source">Source name <span class="req">*</span></label><input id="vf-source" type="text" maxlength="80" autocomplete="off" placeholder="e.g. Company careers page" value="' + esc(r.source || '') + '"><div class="err">' + esc(e.source || '') + '</div></div>' +
+        '<div class="fld ' + (e.link ? 'invalid' : '') + '"><label for="vf-link">Source link <span class="req">*</span></label><input id="vf-link" type="text" inputmode="url" autocomplete="off" placeholder="https://" value="' + esc(r.link || '') + '"><div class="err">' + esc(e.link || '') + '</div></div>' +
+        '<div class="fld ' + (e.date ? 'invalid' : '') + '"><label for="vf-date">Date you checked <span class="req">*</span></label><input id="vf-date" type="date" max="' + today() + '" value="' + esc(r.date || today()) + '"><div class="err">' + esc(e.date || '') + '</div></div>' +
+        '<div class="fld"><label for="vf-note">Note <span class="opt">optional</span></label><input id="vf-note" type="text" maxlength="160" autocomplete="off" placeholder="What did you confirm?" value="' + esc(r.note || '') + '"></div>' +
+        '<div class="btn-row span-2"><button type="button" class="btn btn-primary btn-sm" data-act="verify-save" data-key="' + x.key + '">Save record</button><button type="button" class="btn btn-ghost btn-sm" data-act="verify-cancel">Cancel</button></div></div>' : '';
+      var recBox = x.record ? '<div class="vrec"><b>' + esc(r.source) + '</b><a href="' + esc(r.link) + '" target="_blank" rel="noopener noreferrer">' + esc(disp(r.link)) + '</a><span>Checked ' + esc(fmtDate(r.date)) + (r.note ? ' · ' + esc(r.note) : '') + '</span></div>' : '';
+      return '<div class="vrow"><div class="vrow-top"><span class="vrow-ico">' + ic(x.icon) + '</span><div class="vrow-main"><div class="vrow-title">' + esc(x.label) + '</div><div class="vrow-where">' + (provided ? 'You entered: ' + esc(provided) : 'Nothing entered for this yet.') + '</div><div class="vrow-where">Where to look: ' + esc(x.where) + '</div></div>' + statusChip(x.status) + '</div>' + recBox + form +
+        '<div class="vrow-actions" style="margin-left:50px">' + (!open ? '<button type="button" class="btn btn-secondary btn-sm" data-act="verify-open" data-key="' + x.key + '" data-fk="vo-' + x.key + '">' + (x.record ? 'Edit record' : 'Record verification') + '</button>' : '') + (x.record && !open ? '<button type="button" class="btn btn-ghost btn-sm" data-act="verify-remove" data-key="' + x.key + '">Remove</button>' : '') + '</div></div>';
+    }).join('');
+    var A = '<section class="card"><div class="card-head"><h2><span class="sec-letter">A</span>Official sources</h2>' + tag('unavailable') + '</div>' +
+      '<div class="card-pad" style="padding-bottom:6px"><p class="muted">This prototype does not look anything up. A "Verified" status appears only after you record the source you checked yourself, with its link and date.</p></div>' + rowsA + '</section>';
+    var fieldsB = [['Company', rec.company], ['Role', rec.role], ['Website', rec.website], ['Application link', rec.applyLink], ['Recruiter name', rec.recruiterName], ['Recruiter email', rec.recruiterEmail], ['Recruiter phone', rec.recruiterPhone],
+      ['Stipend', rec.stipend ? L.money(rec.stipend, rec.currency) + ' per month' : ''], ['Duration', rec.duration], ['Fee asked', L.num(rec.fee) > 0 ? L.money(rec.fee, rec.currency) : (rec.fee === '0' ? 'None' : '')], ['Description', rec.description], ['Additional information', rec.extra]];
+    var B = '<section class="card"><div class="card-head"><h2><span class="sec-letter">B</span>User-provided information</h2>' + tag('user') + '</div><dl class="dl" style="margin:0">' +
+      fieldsB.map(function (f) { return '<div><dt>' + f[0] + '</dt><dd>' + (f[1] ? esc(f[1]) : '<span class="muted">Not provided</span>') + '</dd></div>'; }).join('') + '</dl></section>';
+    var recs = a.vs.filter(function (x) { return x.record; });
+    var C = '<section class="card"><div class="card-head"><h2><span class="sec-letter">C</span>Independent verification</h2>' + chip('ok', recs.length + ' recorded') + '</div>' +
+      (recs.length ? '<div class="tablewrap"><table><thead><tr><th>Item</th><th>Source</th><th>Link</th><th>Date</th></tr></thead><tbody>' + recs.map(function (x) {
+        return '<tr><td><b>' + esc(x.label) + '</b></td><td>' + esc(x.record.source) + '</td><td><a href="' + esc(x.record.link) + '" target="_blank" rel="noopener noreferrer">' + esc(disp(x.record.link)) + '</a></td><td class="num">' + esc(fmtDate(x.record.date)) + '</td></tr>';
+      }).join('') + '</tbody></table></div>' : '<div class="empty" style="padding:28px">' + ic('shield-question') + '<h3>Nothing independently verified yet</h3><p>When you confirm an item above, it appears here with its source and date.</p></div>') + '</section>';
+    var miss = [];
+    a.vs.forEach(function (x) {
+      if (x.status === 'missing') miss.push(['warn', 'Missing', x.label, 'Nothing has been entered. ' + x.where]);
+      else if (x.status === 'unverified') miss.push(['mute', 'Unverified', x.label, 'Entered by you but not confirmed. ' + x.where]);
+    });
+    if (!rec.recruiterPhone) miss.push(['mute', 'Optional', 'Recruiter phone number', 'Not provided. A reachable number can help you cross-check the recruiter with the company.']);
+    if (!rec.duration) miss.push(['warn', 'Missing', 'Internship duration', 'No duration was entered. Ask for start and end dates in writing.']);
+    a.unanswered.forEach(function (c) { miss.push(['warn', 'Unanswered', c.text, 'Answer this on the warning-sign checklist.']); });
+    var D = '<section class="card"><div class="card-head"><h2><span class="sec-letter">D</span>Missing information</h2>' + chip('warn', miss.length + ' open item' + (miss.length === 1 ? '' : 's')) + '</div>' +
+      (miss.length ? miss.map(function (m2) { return '<div class="miss-item">' + chip(m2[0], m2[1]) + '<div><b>' + esc(m2[2]) + '</b><div class="muted">' + esc(m2[3]) + '</div></div></div>'; }).join('') : '<div class="empty" style="padding:28px">' + ic('circle-check') + '<h3>Nothing outstanding</h3><p>Every item has been entered and answered. That still does not guarantee legitimacy.</p></div>') + '</section>';
+    return head('Verification sources', 'Where each piece of information comes from, and what is still unconfirmed.', '', 'Step 4 of 5') + stepper() + workingHeader(rec) + demoBanner(rec) + sum +
+      '<div class="stack">' + A + B + C + D + '<div class="btn-row" style="justify-content:space-between"><button type="button" class="btn btn-secondary" data-act="go" data-view="checklist">' + ic('arrow-left') + 'Back to warning signs</button><button type="button" class="btn btn-primary" data-act="go" data-view="assess">' + ic('gauge') + 'Generate final assessment</button></div></div>';
+  }
+
+  /* ---------- assessment ---------- */
+  function polar(t, r) { var th = Math.PI * (1 - t); return [120 + r * Math.cos(th), 120 - r * Math.sin(th)]; }
+  function arc(t0, t1, r) {
+    var p0 = polar(t0, r), p1 = polar(t1, r);
+    return 'M' + p0[0].toFixed(2) + ' ' + p0[1].toFixed(2) + ' A' + r + ' ' + r + ' 0 0 1 ' + p1[0].toFixed(2) + ' ' + p1[1].toFixed(2);
+  }
+  function dial(a) {
+    var deg = (a.needle - 0.5) * 180;
+    return '<div class="dial"><svg viewBox="0 0 240 140" role="img" aria-label="Concern dial pointing to ' + esc(L.LEVELS[a.level].short) + '">' +
+      '<path d="' + arc(0.0, 0.325, 94) + '" stroke="var(--ok-solid)" stroke-width="16" stroke-linecap="round" fill="none"/>' +
+      '<path d="' + arc(0.34, 0.66, 94) + '" stroke="var(--warn-solid)" stroke-width="16" stroke-linecap="round" fill="none"/>' +
+      '<path d="' + arc(0.675, 1.0, 94) + '" stroke="var(--bad-solid)" stroke-width="16" stroke-linecap="round" fill="none"/>' +
+      '<g class="needle" id="needle" data-deg="' + deg.toFixed(1) + '" style="transform:rotate(-90deg)"><path d="M120 120 L120 46" stroke="var(--ink)" stroke-width="4" stroke-linecap="round"/><circle cx="120" cy="120" r="9" fill="var(--ink)"/><circle cx="120" cy="120" r="3.5" fill="var(--surface)"/></g></svg>' +
+      '<div class="dial-cap"><span>Low</span><span>Review</span><span>High</span></div></div>';
+  }
+  function vAssess() {
+    var rec = working();
+    if (!rec) return noWorking('Final assessment', 'gauge', 'The assessment is built from one internship\'s details, checklist answers and verification records. Start a check or open a saved one.');
+    if (S.generating) {
+      return head('Final assessment', '', '', 'Step 5 of 5') + stepper() + '<div class="card"><div class="loadcard" role="status" aria-live="polite"><div class="spinner"></div><h2>Compiling the assessment</h2>' +
+        '<ul class="loadsteps"><li>Reading your entries</li><li>Weighing checklist answers</li><li>Counting verified and missing information</li></ul></div></div>';
+    }
+    var a = L.assess(rec), m = L.LEVELS[a.level], k = { low: 'ok', review: 'warn', high: 'bad' }[a.level];
+    var saved = rec.id !== 'draft';
+    var tiles = [['Warning signs', a.warningCount, a.seriousCount ? a.seriousCount + ' serious' : 'none serious', 'triangle-alert', a.warningCount ? 'warn' : 'ok'],
+      ['Verified information', a.verified, 'of 5 key items with a source', 'badge-check', 'ok'], ['Unverified information', a.unverified, 'entered, not confirmed', 'circle-help', 'info'],
+      ['Missing information', a.missing + a.unanswered.length, a.missing + ' items, ' + a.unanswered.length + ' unanswered questions', 'circle-dashed', 'warn']].map(function (t) {
+      return '<div class="card stat"><div class="stat-top"><span>' + t[0] + '</span><span class="stat-ico ' + t[4] + '">' + ic(t[3]) + '</span></div><div class="stat-num">' + t[1] + '</div><div class="stat-sub">' + t[2] + '</div></div>';
+    }).join('');
+    var why = '<p class="why-lead">' + esc(a.why) + '</p>';
+    if (a.flagged.length) why += '<div class="why-group"><h4>Warning signs from your checklist</h4>' + a.flagged.map(function (c) {
+      return '<div class="why-item bad">' + ic('triangle-alert') + '<div><b>' + esc(c.text) + '</b> ' + chip(c.serious ? 'bad' : 'warn', c.serious ? 'Serious' : 'Moderate') + '<span>You answered ' + esc(L.ansLabel(rec.checks[c.id])) + '. ' + esc(c.why) + '</span></div></div>';
+    }).join('') + '</div>';
+    if (a.derived.length) why += '<div class="why-group"><h4>Signals from the details you entered</h4>' + a.derived.map(function (d) {
+      return '<div class="why-item bad">' + ic('flag') + '<div><b>' + esc(d.text) + '</b> ' + chip(d.serious ? 'bad' : 'warn', d.serious ? 'Serious' : 'Moderate') + '<span>' + esc(d.detail) + '</span></div></div>';
+    }).join('') + '</div>';
+    if (a.unsure.length) why += '<div class="why-group"><h4>Answered Not sure (partial concern)</h4>' + a.unsure.map(function (c) { return '<div class="why-item warn">' + ic('circle-help') + '<div><b>' + esc(c.text) + '</b><span>Find out and update this answer.</span></div></div>'; }).join('') + '</div>';
+    if (a.okList.length) why += '<div class="why-group"><h4>Answers with no concern</h4>' + a.okList.map(function (c) { return '<div class="why-item ok">' + ic('circle-check') + '<div><b>' + esc(c.text) + '</b><span>You answered ' + esc(L.ansLabel(rec.checks[c.id])) + '.</span></div></div>'; }).join('') + '</div>';
+    why += '<div class="why-group"><h4>Verification coverage</h4><div class="why-item mute">' + ic('file-search') + '<div><b>' + a.verified + ' of 5 key items have a recorded source</b><span>' + a.unverified + ' entered but unconfirmed, ' + a.missing + ' missing. Verified means you recorded a source yourself.</span></div></div></div>';
+    if (a.unanswered.length) why += '<div class="why-group"><h4>Not yet answered</h4>' + a.unanswered.map(function (c) { return '<div class="why-item mute">' + ic('circle-dashed') + '<div><b>' + esc(c.text) + '</b></div></div>'; }).join('') + '</div>';
+    var actions = saved
+      ? '<button type="button" class="btn btn-secondary" data-act="go" data-view="saved">' + ic('bookmark') + 'View saved internships</button><button type="button" class="btn btn-primary" data-act="compare-this" data-id="' + esc(rec.id) + '">' + ic('git-compare') + 'Add to comparison</button>'
+      : '<button type="button" class="btn btn-primary" data-act="save-record">' + ic('bookmark-plus') + 'Save internship</button>';
+    return head('Final assessment', esc(rec.company) + ' · ' + esc(rec.role), '', 'Step 5 of 5') + stepper() + demoBanner(rec) + (a.incomplete ? banner('warn', 'circle-alert', '<b>Only ' + a.answered + ' of 10 checklist questions are answered.</b> The assessment will change as you answer more.', '<button type="button" class="btn btn-secondary btn-sm" data-act="go" data-view="checklist">Answer now</button>') : '') +
+      '<section class="card verdict">' + dial(a) + '<div><span class="chip chip-' + k + '">' + esc(a.level === 'low' ? 'Overall assessment' : a.level === 'review' ? 'Overall assessment' : 'Overall assessment') + '</span><div class="verdict-label ' + k + '">' + m.label + '</div><p>' + esc(m.desc) + '</p>' +
+      '<p style="margin-top:12px;font-size:.84rem" class="muted">Concern score ' + a.score + '. This is guidance based on what you entered. It cannot confirm a company is genuine or fraudulent.</p></div></section>' +
+      '<div class="grid stats" style="margin:20px 0">' + tiles + '</div>' +
+      '<div class="cols"><section class="card"><div class="card-head"><h2>' + ic('list-checks') + 'Why this assessment was generated</h2></div><div class="card-pad">' + why + '</div></section>' +
+      '<div class="stack"><section class="card"><div class="card-head"><h2>' + ic('route') + 'Recommended next steps</h2></div><div class="card-pad"><ol class="steps">' + a.next.map(function (n) { return '<li>' + esc(n) + '</li>'; }).join('') + '</ol></div></section>' +
+      '<section class="card card-pad"><h3 style="margin-bottom:8px">Save and share</h3>' + (saved ? '<p class="muted" style="margin-bottom:14px">Saved ' + esc(fmtDate(rec.createdAt)) + '. Changes to answers and sources are stored automatically.</p>' : '<p class="muted" style="margin-bottom:14px">Save this internship to keep the assessment and compare it with others.</p>') +
+      '<div class="btn-row">' + actions + '<button type="button" class="btn btn-secondary" data-act="copy-summary">' + ic('copy') + 'Copy summary</button></div>' +
+      (S.showSummary ? '<div style="margin-top:14px"><p class="muted" style="margin-bottom:6px">Copying was blocked here. Select the text below and copy it.</p><div class="pre" id="summary-pre">' + esc(L.summaryText(rec, a)) + '</div></div>' : '') + '</section></div></div>' +
+      '<div class="btn-row" style="margin-top:20px"><button type="button" class="btn btn-secondary" data-act="go" data-view="sources">' + ic('arrow-left') + 'Back to verification sources</button></div>' +
+      '<p class="muted" style="margin-top:16px;font-size:.82rem;max-width:80ch">Internship Trust Check does not guarantee that any internship is authentic. It does not query external databases. Always confirm important details with the company through its official channels.</p>';
+  }
+
+  /* ---------- saved ---------- */
+  function vSaved() {
+    var recs = S.records.slice().sort(function (a, b) { return String(b.updatedAt).localeCompare(String(a.updatedAt)); });
+    var items = recs.map(function (r) { return { r: r, a: L.assess(r) }; });
+    var shown = items.filter(function (x) { return S.filter === 'all' || x.a.level === S.filter; });
+    var fl = [['all', 'All'], ['low', 'Low concern'], ['review', 'Needs review'], ['high', 'High concern']].map(function (f) {
+      var n = f[0] === 'all' ? items.length : items.filter(function (x) { return x.a.level === f[0]; }).length;
+      return '<button type="button" class="fchip" data-act="filter" data-v="' + f[0] + '" aria-pressed="' + (S.filter === f[0]) + '">' + f[1] + ' (' + n + ')</button>';
+    }).join('');
+    var cards = shown.map(function (x) {
+      var r = x.r, a = x.a, inCmp = S.compare.indexOf(r.id) > -1, confirming = S.confirm === r.id;
+      return '<article class="card scard"><div class="scard-top"><span class="avatar">' + esc(initials(r.company)) + '</span><div style="min-width:0;flex:1"><h3>' + esc(r.company) + '</h3><div class="sub">' + esc(r.role) + '</div></div></div>' +
+        '<div class="tags">' + levelPill(a.level) + demoChip(r) + '</div>' +
+        '<div class="scard-stats"><div><b>' + a.warningCount + '</b><span>Warning signs</span></div><div><b>' + a.verified + '</b><span>Verified</span></div><div><b>' + (a.missing + a.unanswered.length) + '</b><span>Missing</span></div></div>' +
+        '<div class="sub">Stipend: ' + esc(L.num(r.stipend) !== null ? L.money(r.stipend, r.currency) + '/month' : 'Not stated') + ' · Updated ' + esc(fmtDate(r.updatedAt)) + '</div>' +
+        '<div class="scard-foot"><label class="cmp-toggle"><input type="checkbox" data-act="toggle-compare" data-id="' + esc(r.id) + '"' + (inCmp ? ' checked' : '') + '>Compare</label><div class="btn-row">' +
+        '<button type="button" class="btn btn-secondary btn-sm" data-act="open-record" data-id="' + esc(r.id) + '" data-view="assess">Assessment</button>' +
+        '<button type="button" class="btn btn-secondary btn-sm" data-act="open-record" data-id="' + esc(r.id) + '" data-view="review">Review</button>' +
+        (confirming ? '<button type="button" class="btn btn-danger btn-sm" data-act="delete-do" data-id="' + esc(r.id) + '">Confirm delete</button><button type="button" class="btn btn-ghost btn-sm" data-act="confirm-cancel">Cancel</button>'
+          : '<button type="button" class="btn btn-ghost btn-sm" data-act="delete-ask" data-id="' + esc(r.id) + '" aria-label="Delete ' + esc(r.company) + '">' + ic('trash-2', 'ic-sm') + '</button>') + '</div></div></article>';
+    }).join('');
+    var body = !recs.length ? emptyState('bookmark', 'No saved internships', 'Save an evaluated internship to keep its assessment, or load the three fictional demonstration internships.',
+      '<button type="button" class="btn btn-primary" data-act="new-check">New Internship Check</button><button type="button" class="btn btn-secondary" data-act="load-demo">Load demo data</button>')
+      : (shown.length ? '<div class="savedgrid">' + cards + '</div>' : emptyState('filter', 'Nothing in this filter', 'No saved internships have this assessment level.', '<button type="button" class="btn btn-secondary" data-act="filter" data-v="all">Show all</button>'));
+    var cmpBar = S.compare.length ? banner('info', 'git-compare', '<b>' + S.compare.length + ' selected for comparison.</b>' + (S.compare.length < 2 ? ' Select at least one more.' : ''),
+      '<button type="button" class="btn btn-primary btn-sm" data-act="go" data-view="compare"' + '>Compare now</button>') : '';
+    return head('Saved internships', 'Every internship you have saved, with its latest assessment.', '<button type="button" class="btn btn-primary" data-act="new-check">' + ic('circle-plus') + 'New Internship Check</button>', 'Library') + cmpBar + (recs.length ? '<div class="filters" role="group" aria-label="Filter by assessment">' + fl + '</div>' : '') + body;
+  }
+
+  /* ---------- compare ---------- */
+  function vCompare() {
+    var recs = S.records;
+    var picker = recs.length ? '<div class="picker" role="group" aria-label="Choose internships to compare">' + recs.map(function (r) {
+      var on = S.compare.indexOf(r.id) > -1;
+      return '<button type="button" class="pick" data-act="pick" data-id="' + esc(r.id) + '" aria-pressed="' + on + '">' + ic(on ? 'square-check' : 'square') + esc(r.company) + '</button>';
+    }).join('') + '</div>' : '';
+    var sel = S.compare.map(function (id) { return recs.filter(function (r) { return r.id === id; })[0]; }).filter(Boolean);
+    var body;
+    if (recs.length < 2) body = emptyState('git-compare', 'Save at least two internships to compare', 'Comparison works on saved internships. Load the demonstration set or save your own checks.',
+      '<button type="button" class="btn btn-primary" data-act="new-check">New Internship Check</button><button type="button" class="btn btn-secondary" data-act="load-demo">Load demo data</button>');
+    else if (sel.length < 2) body = emptyState('mouse-pointer-click', 'Choose two or more internships', 'Select them above to build the comparison table.', '<button type="button" class="btn btn-secondary" data-act="select-all">Select all</button>');
+    else {
+      var A = sel.map(function (r) { return L.assess(r); });
+      var minWarn = Math.min.apply(null, A.map(function (a) { return a.warningCount; }));
+      var fewest = sel.filter(function (r, i) { return A[i].warningCount === minWarn; }).map(function (r) { return r.company; });
+      var th = '<tr><th scope="col">Criteria</th>' + sel.map(function (r) { return '<th scope="col">' + esc(r.company) + '</th>'; }).join('') + '</tr>';
+      var q = function (id) { var c = L.CHECKS.filter(function (x) { return x.id === id; })[0]; return function (r) { return ansChip(c, r.checks[id]); }; };
+      var defs = [
+        ['Assessment', function (r, a) { return levelPill(a.level); }],
+        ['Role', function (r) { return esc(r.role); }],
+        ['Stipend', function (r) { return L.num(r.stipend) !== null ? esc(L.money(r.stipend, r.currency)) + ' / month' : '<span class="muted">Not stated</span>'; }],
+        ['Duration', function (r) { return r.duration ? esc(r.duration) : '<span class="muted">Not stated</span>'; }],
+        ['Fee requested', function (r) { return L.num(r.fee) > 0 ? '<b style="color:var(--bad)">' + esc(L.money(r.fee, r.currency)) + '</b>' : 'None entered'; }],
+        ['Responsibilities clear', q('q3')], ['Official application channel', q('q8')], ['Written offer or agreement', q('q10')],
+        ['Warning signs', function (r, a) {
+          var items = a.flagged.map(function (c) { return c.text; }).concat(a.derived.map(function (d) { return d.text; }));
+          return '<b>' + a.warningCount + '</b>' + (a.seriousCount ? ' ' + chip('bad', a.seriousCount + ' serious') : '') + (items.length ? '<ul class="tight" style="margin-top:8px;font-size:.84rem;color:var(--ink-2)">' + items.slice(0, 4).map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + (items.length > 4 ? '<li>and ' + (items.length - 4) + ' more</li>' : '') + '</ul>' : '');
+        }],
+        ['Recruiter email domain', function (r, a) { var s = a.domain.state; return s === 'match' ? chip('ok', 'Matches company') : s === 'mismatch' ? chip('warn', 'Different domain') : s === 'free' ? chip('warn', 'Free email service') : chip('mute', 'Cannot compare'); }],
+        ['Verification status', function (r, a) { return chip('ok', a.verified + ' verified') + ' ' + chip('mute', a.unverified + ' unverified') + ' ' + chip('warn', a.missing + ' missing'); }],
+        ['Checklist answered', function (r, a) { return a.answered + ' of 10'; }]
+      ];
+      var trs = defs.map(function (d) {
+        return '<tr><td>' + d[0] + '</td>' + sel.map(function (r, i) {
+          var best = d[0] === 'Warning signs' && A[i].warningCount === minWarn && sel.length > 1 && A.some(function (x) { return x.warningCount !== minWarn; });
+          return '<td' + (best ? ' class="best"' : '') + '>' + d[1](r, A[i]) + '</td>';
+        }).join('') + '</tr>';
+      }).join('');
+      body = '<section class="card"><div class="card-head"><h2>' + ic('table-2') + 'Side by side</h2><button type="button" class="btn btn-ghost btn-sm" data-act="clear-compare">Clear selection</button></div>' +
+        '<div class="tablewrap"><table class="cmp-table"><thead>' + th + '</thead><tbody>' + trs + '</tbody></table></div></section>' +
+        banner('info', 'info', 'Fewest warning signs' + (fewest.length ? ': <b>' + esc(fewest.join(', ')) + '</b> (' + minWarn + ')' : '') + '. Fewer warning signs is not the same as legitimate. Verify any internship independently before you apply.') .replace('class="banner', 'style="margin-top:18px" class="banner');
+    }
+    return head('Compare internships', 'Line up companies, stipends, responsibilities, warning signs and verification status.', '', 'Library') + picker + body;
+  }
+
+  /* ---------- feedback ---------- */
+  function starSvg(fill) {
+    var id = 'sg' + String(fill).replace('.', '');
+    return '<svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><defs><clipPath id="' + id + '"><rect x="0" y="0" width="' + (24 * fill) + '" height="24"/></clipPath></defs>' +
+      '<path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9z" fill="var(--line-2)"/><path clip-path="url(#' + id + ')" d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9z" fill="var(--warn-solid)"/></svg>';
+  }
+  function vFeedback() {
+    var avg = 3.4, circ = 2 * Math.PI * 70;
+    var stars = [1, 2, 3, 4, 5].map(function (i) { return starSvg(Math.max(0, Math.min(1, avg - (i - 1)))); }).join('');
+    var good = ['Clean interface', 'Helpful warning-sign checklist', 'Easy-to-understand information'].map(function (t) {
+      return '<div class="theme good">' + ic('circle-check') + '<div class="theme-main"><b>' + t + '</b></div></div>';
+    }).join('');
+    var imp = [['Reduce manual information entry', 'mute', 'Not built yet', 'Details are still typed by hand. The sample-data button is for demonstrations only.'],
+      ['Improve independent verification', 'warn', 'Partly addressed', 'You can record sources, links and dates. There are still no automatic lookups.'],
+      ['Introduce student reviews', 'mute', 'Not built yet', 'Needs accounts and moderation, so it is out of scope for this prototype.'],
+      ['Add saving and comparison features', 'ok', 'Added', 'Saved internships and side-by-side comparison are in this version.']].map(function (t) {
+      return '<div class="theme">' + ic('lightbulb', 'ic') + '<div class="theme-main"><b>' + t[0] + '</b><span>' + t[3] + '</span></div>' + chip(t[1], t[2]) + '</div>';
+    }).join('');
+    return head('Prototype feedback', 'What five reviewers said after trying an early version.', '', 'Product') +
+      banner('info', 'flask-conical', '<b>Prototype testing results.</b> These come from five reviewers who tried an early prototype. They are not live customer reviews.') +
+      '<section class="card rating-card"><div class="ring" role="img" aria-label="Average rating 3.4 out of 5"><svg viewBox="0 0 170 170"><circle cx="85" cy="85" r="70" fill="none" stroke="var(--mute-bg)" stroke-width="14"/><circle cx="85" cy="85" r="70" fill="none" stroke="var(--primary)" stroke-width="14" stroke-linecap="round" stroke-dasharray="' + (circ * avg / 5).toFixed(1) + ' ' + circ.toFixed(1) + '"/></svg><div class="ring-c"><b>3.4</b><span>out of 5</span></div></div>' +
+      '<div><div class="eyebrow">Average rating</div><h2 style="font-size:1.4rem">3.4 / 5 from 5 reviewers</h2><div class="stars" aria-hidden="true">' + stars + '</div>' +
+      '<div class="scale" aria-hidden="true"><span style="width:' + (avg / 5 * 100) + '%"></span><i style="left:' + (avg / 5 * 100) + '%"></i></div><div class="scale-labels"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></div>' +
+      '<p class="muted" style="margin-top:12px">Individual scores are not shown. Only the number of reviewers and the average were recorded for this page.</p></div></section>' +
+      '<div class="grid stats" style="margin:20px 0"><div class="card stat"><div class="stat-top"><span>Reviewers</span><span class="stat-ico info">' + ic('users') + '</span></div><div class="stat-num">5</div><div class="stat-sub">prototype testers</div></div>' +
+      '<div class="card stat"><div class="stat-top"><span>Average rating</span><span class="stat-ico warn">' + ic('star') + '</span></div><div class="stat-num">3.4<span style="font-size:1.1rem;color:var(--ink-3)"> / 5</span></div><div class="stat-sub">mean across reviewers</div></div>' +
+      '<div class="card stat"><div class="stat-top"><span>Positive themes</span><span class="stat-ico ok">' + ic('thumbs-up') + '</span></div><div class="stat-num">3</div><div class="stat-sub">repeated in feedback</div></div>' +
+      '<div class="card stat"><div class="stat-top"><span>Suggested improvements</span><span class="stat-ico bad">' + ic('wrench') + '</span></div><div class="stat-num">4</div><div class="stat-sub">requested by reviewers</div></div></div>' +
+      '<div class="cols-eq"><section class="card"><div class="card-head"><h2>' + ic('thumbs-up') + 'Positive feedback</h2></div>' + good + '</section>' +
+      '<section class="card"><div class="card-head"><h2>' + ic('lightbulb') + 'Suggested improvements</h2></div>' + imp + '</section></div>' +
+      '<section class="card card-pad" style="margin-top:20px"><h2 style="margin-bottom:8px">Summary</h2><p class="prose">Reviewers found the interface clean and the warning-sign checklist useful, and they found the information easy to follow. The middling average reflects the effort of typing details in by hand and the lack of independent verification. Saving and comparison were requested, and are included in this version.</p></section>';
+  }
+
+  /* ---------- about ---------- */
+  function vAbout() {
+    var wt = L.CHECKS.map(function (c, i) {
+      return '<tr><td class="num">' + (i + 1) + '</td><td>' + esc(c.text) + '</td><td>' + (c.risk === 'yes' ? 'Yes' : 'No') + '</td><td class="num">' + c.weight + '</td><td>' + (c.serious ? chip('bad', 'Serious') : chip('mute', 'Standard')) + '</td></tr>';
+    }).join('');
+    return head('About the platform', 'What Internship Trust Check does, how it reaches a result and what it cannot do.', '', 'Product') +
+      '<div class="cols-eq"><section class="card card-pad"><div class="prose"><h3>What it is</h3><p>Internship Trust Check helps students organise the details of an internship offer, work through common warning signs and see which facts have a recorded source. It is a decision aid for students.</p>' +
+      '<h3>What it will not do</h3><p>It never declares a company genuine or fraudulent. It does not look anything up on the internet, contact companies or check registries. A "Verified" label appears only when you record a source, link and date you checked yourself.</p>' +
+      '<h3>Prototype limits</h3><p>This is a front-end prototype. Everything is stored in this browser using local storage, so it stays on this device and disappears if you clear site data. There is no account, backend or external API, and website availability cannot be checked automatically.</p></div></section>' +
+      '<section class="card card-pad"><div class="prose"><h3>How the assessment is calculated</h3><p>Each warning sign adds its weight to a concern score. An answer of Not sure adds half the weight. Unanswered questions add nothing and are reported as missing.</p>' +
+      '<p><b>High concern</b> when there are two serious signs, one serious sign plus two more, or a score of 12 or more.</p><p><b>Low concern</b> only when there are no serious signs, at least 8 questions are answered, the score is 2.5 or less and at least 2 key items have a recorded source.</p><p><b>Needs further review</b> in every other case.</p>' +
+      '<p>The checklist has not been scientifically validated. The weights are judgement-based and are shown here so you can see exactly why you got a result.</p></div></section></div>' +
+      '<section class="card" style="margin-top:20px"><div class="card-head"><h2>' + ic('scale') + 'Checklist weights</h2></div><div class="tablewrap"><table><thead><tr><th>#</th><th>Question</th><th>Warning when answer is</th><th>Weight</th><th>Type</th></tr></thead><tbody>' + wt + '</tbody></table></div>' +
+      '<div class="card-pad" style="border-top:1px solid var(--line)"><p class="muted">Signals from your entries also count: a fee entered (3, serious), recruiter email on a different domain (2), a free email service (1.5) and no website (1).</p></div></section>' +
+      '<section class="card card-pad" style="margin-top:20px"><h2 style="margin-bottom:6px">Your data</h2><p class="muted" style="margin-bottom:14px">The three demonstration companies are fictional and use the reserved <b>.example</b> domain. You can restore or remove them at any time.</p><div class="btn-row">' +
+      '<button type="button" class="btn btn-secondary" data-act="load-demo">' + ic('refresh-cw') + 'Restore demo data</button>' +
+      (S.confirm === 'clear' ? '<button type="button" class="btn btn-danger" data-act="clear-do">Confirm: erase all data</button><button type="button" class="btn btn-ghost" data-act="confirm-cancel">Cancel</button>' : '<button type="button" class="btn btn-danger" data-act="clear-ask">' + ic('trash-2') + 'Erase all my data</button>') + '</div></section>';
+  }
+
+  function viewHtml() {
+    switch (S.view) {
+      case 'new': return vNew(); case 'review': return vReview(); case 'checklist': return vChecklist(); case 'sources': return vSources();
+      case 'assess': return vAssess(); case 'saved': return vSaved(); case 'compare': return vCompare(); case 'feedback': return vFeedback(); case 'about': return vAbout();
+      default: return vDashboard();
+    }
+  }
+
+  /* ---------- render ---------- */
+  function render(keep) {
+    var y = window.scrollY, fk = document.activeElement && document.activeElement.getAttribute ? document.activeElement.getAttribute('data-fk') : null;
+    var root = $('#root');
+    try { root.innerHTML = shell(viewHtml()); }
+    catch (err) {
+      root.innerHTML = '<main class="main"><div class="card"><div class="empty"><h3>Something went wrong</h3><p>This screen could not be displayed. Your saved data is untouched.</p><div class="btn-row"><button type="button" class="btn btn-primary" id="err-home">Back to dashboard</button></div></div></div></main>';
+      var b = $('#err-home'); if (b) b.addEventListener('click', function () { S.view = 'dashboard'; render(false); });
+      if (window.console) console.error(err);
+      return;
+    }
+    if (window.lucide && window.lucide.createIcons) { try { window.lucide.createIcons(); } catch (e) {} }
+    var needle = $('#needle');
+    if (needle) {
+      var d = needle.getAttribute('data-deg');
+      var go2 = function () { needle.style.transform = 'rotate(' + d + 'deg)'; };
+      if (reduced) go2(); else (window.requestAnimationFrame || setTimeout)(function () { (window.requestAnimationFrame || setTimeout)(go2); });
+    }
+    if (keep) {
+      window.scrollTo(0, y);
+      if (fk) { var el = document.querySelector('[data-fk="' + fk + '"]'); if (el) el.focus({ preventScroll: true }); }
+    } else {
+      window.scrollTo(0, 0);
+      var h = $('#page-h1'); if (h) h.focus({ preventScroll: true });
+    }
+  }
+
+  /* ---------- actions ---------- */
+  function saveRecord() {
+    var rec = S.draft; if (!rec) return;
+    var id = 'r' + Date.now().toString(36);
+    rec.id = id; rec.createdAt = rec.createdAt || new Date().toISOString(); rec.updatedAt = new Date().toISOString();
+    S.records.unshift(rec); S.draft = null; S.workingId = id; persistRecords(); persistDraft();
+    toast('Saved. Find it under Saved Internships.'); render(true);
+  }
+  function copySummary() {
+    var rec = working(); if (!rec) return;
+    var text = L.summaryText(rec, L.assess(rec));
+    var fallback = function () { S.showSummary = true; render(true); toast('Copy was blocked. Select the text to copy it.'); };
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(function () { toast('Summary copied'); }, fallback);
+      else fallback();
+    } catch (e) { fallback(); }
+  }
+  function formNext() {
+    var rec = working(); if (!rec) return;
+    var errs = L.validateStep(S.formStep, rec);
+    if (Object.keys(errs).length) {
+      S.errors = errs; render(true);
+      var first = document.querySelector('.fld.invalid input, .fld.invalid textarea, .fld.invalid select');
+      if (first) first.focus();
+      return;
+    }
+    S.errors = {};
+    ['company', 'role', 'recruiterName', 'recruiterEmail', 'recruiterPhone', 'address', 'companyContact', 'description', 'duration', 'extra', 'stipend', 'fee'].forEach(function (f) { if (typeof rec[f] === 'string') rec[f] = rec[f].trim(); });
+    if (rec.website) rec.website = L.normUrl(rec.website);
+    if (rec.applyLink) rec.applyLink = L.normUrl(rec.applyLink);
+    touch(rec);
+    if (S.formStep < 2) { S.formStep++; toast('Saved. Continue with the next step.'); render(false); }
+    else { toast('Details saved'); go('review'); }
+  }
+  function verifySave(key) {
+    var rec = working(); if (!rec) return;
+    var src = $('#vf-source').value.trim(), lk = $('#vf-link').value.trim(), dt = $('#vf-date').value, note = $('#vf-note').value.trim(), e = {};
+    if (src.length < 2) e.source = 'Name the source you checked.';
+    if (!L.normUrl(lk)) e.link = 'Paste the full link to the page you checked.';
+    if (!dt) e.date = 'Choose the date you checked it.'; else if (dt > today()) e.date = 'The date cannot be in the future.';
+    if (Object.keys(e).length) { S.verifyErr = e; render(true); return; }
+    rec.verification[key] = { source: src, link: L.normUrl(lk), date: dt, note: note };
+    S.verifyOpen = null; S.verifyErr = {}; touch(rec); toast('Verification recorded'); render(true);
+  }
+  function fillSample() {
+    var rec = working(); if (!rec) return;
+    var s = { company: 'Verdant Systems (sample)', role: 'Data Analyst Intern', website: 'https://verdant-sample.example', applyLink: 'https://verdant-sample.example/careers/data-analyst-intern',
+      address: '', companyContact: '', recruiterName: 'Anita Rao', recruiterEmail: 'anita.rao.hr@gmail.com', recruiterPhone: '+91 00000 22222',
+      description: 'Work with the analytics team on weekly dashboards using SQL and Python. Training sessions are included in the first two weeks.',
+      currency: 'INR', stipend: '15000', duration: '3 months', fee: '1500', extra: 'Recruiter mentioned a "registration fee" and asked for a reply today. Fictional sample data.' };
+    for (var k in s) rec[k] = s[k];
+    S.errors = {}; touch(rec); toast('Sample data filled in. It is fictional.'); render(true);
+  }
+
+  document.addEventListener('click', function (ev) {
+    var t = ev.target.closest ? ev.target.closest('[data-act]') : null; if (!t || t.tagName === 'INPUT') return;
+    var act = t.getAttribute('data-act'), id = t.getAttribute('data-id'), v = t.getAttribute('data-view');
+    switch (act) {
+      case 'go': go(v); break;
+      case 'go-step': go(v, { step: parseInt(t.getAttribute('data-step'), 10) || 0 }); break;
+      case 'menu-open': S.menu = true; render(true); break;
+      case 'menu-close': S.menu = false; render(true); break;
+      case 'new-check': startNew(); break;
+      case 'continue-draft': S.workingId = 'draft'; go('new'); break;
+      case 'start-over': S.draft = L.emptyRecord(); S.workingId = 'draft'; S.formStep = 0; S.errors = {}; persistDraft(); toast('Draft cleared'); render(false); break;
+      case 'fill-sample': fillSample(); break;
+      case 'form-back': S.errors = {}; S.formStep = Math.max(0, S.formStep - 1); render(false); break;
+      case 'open-record': openRecord(id, v); break;
+      case 'step':
+        var rec = working();
+        if (!rec && v !== 'new') { go(v); break; }
+        if (rec && v !== 'new') { var bad = firstInvalid(rec); if (bad) { S.workingId = rec.id; S.formStep = bad.step; S.errors = bad.errors; toast('Complete the required details first.'); go('new', { step: bad.step }); break; } }
+        go(v); break;
+      case 'site-check': var r1 = working(); if (r1) { r1.siteCheck = t.getAttribute('data-v') || null; touch(r1); render(true); } break;
+      case 'answer':
+        var r2 = working(); if (!r2) break;
+        var q = t.getAttribute('data-q'), a = t.getAttribute('data-a');
+        r2.checks[q] = r2.checks[q] === a ? null : a; touch(r2); render(true); break;
+      case 'reset-answers': var r3 = working(); if (r3) { r3.checks = {}; touch(r3); toast('Answers cleared'); render(true); } break;
+      case 'verify-open': S.verifyOpen = t.getAttribute('data-key'); S.verifyErr = {}; render(true); var f = $('#vf-source'); if (f) f.focus(); break;
+      case 'verify-cancel': S.verifyOpen = null; S.verifyErr = {}; render(true); break;
+      case 'verify-save': verifySave(t.getAttribute('data-key')); break;
+      case 'verify-remove': var r4 = working(); if (r4) { delete r4.verification[t.getAttribute('data-key')]; touch(r4); toast('Verification record removed'); render(true); } break;
+      case 'save-record': saveRecord(); break;
+      case 'copy-summary': copySummary(); break;
+      case 'compare-this': if (S.compare.indexOf(id) < 0) S.compare.push(id); persistCompare(); go('compare'); break;
+      case 'pick': case 'toggle-compare': break;
+      case 'select-all': S.compare = S.records.slice(0, 4).map(function (r) { return r.id; }); persistCompare(); render(true); break;
+      case 'clear-compare': S.compare = []; persistCompare(); render(true); break;
+      case 'filter': S.filter = t.getAttribute('data-v'); render(true); break;
+      case 'delete-ask': S.confirm = id; render(true); break;
+      case 'confirm-cancel': S.confirm = null; render(true); break;
+      case 'delete-do':
+        S.records = S.records.filter(function (r) { return r.id !== id; }); S.compare = S.compare.filter(function (x) { return x !== id; });
+        if (S.workingId === id) S.workingId = null; S.confirm = null; persistRecords(); persistCompare(); toast('Internship deleted'); render(true); break;
+      case 'load-demo':
+        var have = {}; S.records.forEach(function (r) { have[r.id] = 1; });
+        L.demoRecords().forEach(function (r) { if (!have[r.id]) S.records.push(r); });
+        Store.set(K.seeded, true); persistRecords(); toast('Demonstration data restored'); render(true); break;
+      case 'clear-ask': S.confirm = 'clear'; render(true); break;
+      case 'clear-do': S.records = []; S.draft = null; S.compare = []; S.workingId = null; S.confirm = null; persistRecords(); persistDraft(); persistCompare(); Store.set(K.seeded, true); toast('All data erased'); render(true); break;
+      case 'dismiss-notice': S.notice = ''; render(true); break;
+    }
+  });
+  /* checkbox / picker toggles for comparison */
+  function toggleCompare(id) {
+    var i = S.compare.indexOf(id);
+    if (i > -1) S.compare.splice(i, 1);
+    else if (S.compare.length >= 4) { toast('You can compare up to four internships.'); return false; }
+    else S.compare.push(id);
+    persistCompare(); return true;
+  }
+  document.addEventListener('change', function (ev) {
+    var t = ev.target;
+    if (t.matches && t.matches('input[data-act="toggle-compare"]')) { if (!toggleCompare(t.getAttribute('data-id'))) t.checked = false; render(true); return; }
+    onField(t);
+  });
+  document.addEventListener('click', function (ev) {
+    var t = ev.target.closest ? ev.target.closest('button[data-act="pick"]') : null;
+    if (t) { toggleCompare(t.getAttribute('data-id')); render(true); }
+  });
+  function onField(t) {
+    var f = t.getAttribute && t.getAttribute('data-field'); if (!f) return;
+    var rec = working(); if (!rec) return;
+    rec[f] = t.value; touch(rec);
+    if (S.errors[f]) {
+      delete S.errors[f];
+      var e = document.getElementById('f-' + f + '-e'); if (e) e.textContent = '';
+      t.removeAttribute('aria-invalid'); var w = t.closest('.fld'); if (w) w.classList.remove('invalid');
+      if (!Object.keys(S.errors).length) { var sm = $('#err-summary'); if (sm) sm.remove(); }
+    }
+  }
+  document.addEventListener('input', function (ev) { onField(ev.target); });
+  document.addEventListener('submit', function (ev) { ev.preventDefault(); if (ev.target.id === 'itc-form') formNext(); });
+  document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape' && S.menu) { S.menu = false; render(true); } });
+  window.addEventListener('hashchange', function () {
+    var h = location.hash.slice(1);
+    if (VIEWS.indexOf(h) > -1 && h !== S.view) go(h);
+  });
+
+  /* ---------- boot ---------- */
+  if (!window.lucide) document.documentElement.classList.add('no-icons');
+  load();
+  try { var h0 = location.hash.slice(1); if (VIEWS.indexOf(h0) > -1) S.view = h0; } catch (e) {}
+  if (S.view === 'new' && S.draft) S.workingId = 'draft';
+  render(false);
+  setTimeout(function () { S.loading = false; if (S.view === 'dashboard') render(true); }, reduced ? 80 : 650);
+})();
+
+</script>
